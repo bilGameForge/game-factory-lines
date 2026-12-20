@@ -69,9 +69,6 @@ Mappings are in [SPEC/05](../SPEC/05-adapters.md).
 
 Exports vocabulary plus factory as Scene IR JSON for the ontology graph visualizer. Flags: `--out <file>`,
 `--state <state.json>`, `--properties` (include class properties). Prints `scene <id>: N graphs, N nodes, N edges`.
-See [known issues](usermanual/07-troubleshooting-and-faq.md#known-issues) for the current behaviour of `--state` and
-`--properties`.
-
 ### `flx game coverage <game.json>`
 
 Validates a `flx.game` and prints coverage per `ActionType` branch plus gaps.

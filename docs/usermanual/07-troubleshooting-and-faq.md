@@ -20,11 +20,6 @@ Run `flx validate <dir> --json` for the machine-readable issue list.
 
 ## Known issues
 
-- `flx export scene-ir ... --state <state.json>` and `--properties` currently fail with
-  `flag --state needs a value` or `flag --properties needs a value`. The CLI parser treats `--state` as a switch (it
-  is one for `adapt`) and `--properties` is not registered as a switch. Plain `flx export scene-ir <factory.json>
-  [--out file]` works. The help text and README list the flags as intended behaviour; the fix belongs in
-  `src/cli.mjs`.
 - `flx serve` is a stub (roadmap P4).
 
 ## FAQ

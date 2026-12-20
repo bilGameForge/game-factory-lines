@@ -12,7 +12,9 @@ import { toSceneIr, checkScene } from './export/scene-ir.mjs';
 import { coverage, blockingGaps } from './game.mjs';
 
 export const VERSION = '0.1.0';
-const BOOL = new Set(['json', 'lenient', 'strict', 'ledger', 'state', 'force', 'help', 'version', 'no-validate']);
+const BOOL = new Set(['json', 'lenient', 'strict', 'ledger', 'state', 'properties', 'force', 'help', 'version', 'no-validate']);
+// Flags that are switches for some commands and take a path for others.
+const VALUED_FOR = { state: new Set(['export']) };
 
 export function parseArgs(argv) {
   const pos = [];
@@ -21,7 +23,7 @@ export function parseArgs(argv) {
     const a = argv[i];
     if (a.startsWith('--')) {
       const [k, inline] = a.slice(2).split(/=(.*)/s);
-      if (BOOL.has(k)) flags[k] = true;
+      if (BOOL.has(k) && !VALUED_FOR[k]?.has(pos[0])) flags[k] = true;
       else if (inline !== undefined) flags[k] = inline;
       else if (i + 1 < argv.length && !argv[i + 1].startsWith('--')) flags[k] = argv[++i];
       else throw new FlxError('BAD_INPUT', `flag --${k} needs a value`, 2);

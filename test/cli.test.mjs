@@ -97,6 +97,16 @@ test('IT-CLI-09 export scene-ir emits a scene that passes the visualizer rules',
   assert.ok(existsSync(out));
 });
 
+test('IT-CLI-09b export scene-ir takes --state <file> and the --properties switch', () => {
+  const d = scratch();
+  const state = join(d, 'state.json');
+  assert.equal(flx('project', ex('pallet-runner'), '--out', state, '--json').code, 0);
+  const out = join(d, 'scene.json');
+  const r = flx('export', 'scene-ir', join(ex('pallet-runner'), '.flx', 'factory.json'), '--state', state, '--properties', '--out', out, '--json');
+  assert.equal(r.code, 0, r.out + r.err);
+  assert.ok(existsSync(out));
+});
+
 test('IT-CLI-10 serve is a stub that exits 0 and names the next step', () => {
   const r = flx('serve', '--json');
   assert.equal(r.code, 0);
