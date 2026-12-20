@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 1077" width="1035" height="1615.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E5A3"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#00E5A3"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#181B20"/>
+  <path d="M 125 485 L 125 260 L 335 260 L 335 245" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 215 L 440 215 L 440 125 L 480 125" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 190 515 L 230 515 L 230 315 L 270 315" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 315 L 440 315 L 440 255 L 480 255" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 190 515 L 230 515 L 230 415 L 270 415" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 415 L 440 415 L 440 385 L 480 385" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 190 515 L 270 515" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 515 L 480 515" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 190 515 L 230 515 L 230 615 L 270 615" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 615 L 440 615 L 440 645 L 480 645" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 190 515 L 230 515 L 230 715 L 270 715" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 715 L 440 715 L 440 775 L 480 775" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 125 545 L 125 770 L 335 770 L 335 785" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 400 815 L 440 815 L 440 905 L 480 905" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="414.77" y="161" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="173.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g class="badge">
+  <rect x="414.77" y="276" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="288.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g class="badge">
+  <rect x="414.77" y="391" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="403.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g class="badge">
+  <rect x="414.77" y="506" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="518.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g class="badge">
+  <rect x="414.77" y="621" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="633.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g class="badge">
+  <rect x="414.77" y="736" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="748.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g class="badge">
+  <rect x="414.77" y="851" width="50.47" height="18" rx="9" fill="#2B313B" />
+  <text x="440" y="863.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">broader</text>
+</g>
+  <g id="root">
+    <rect x="60" y="485" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <g class="icon icon-objective" transform="translate(113.6, 488.2) scale(0.95)">
+  <circle cx="12" cy="12" r="9" fill="none" stroke="#00E5A3" stroke-width="2"/>
+  <circle cx="12" cy="12" r="5" fill="none" stroke="#00E5A3" stroke-width="2"/>
+  <circle cx="12" cy="12" r="1.5" fill="#00E5A3"/>
+  <line x1="12" y1="12" x2="20" y2="4" stroke="#00E5A3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 16.5 3.5 H 20.5 V 7.5" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+    <text x="125" y="524.33" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500"><tspan x="125" dy="0">gm:ActionType</tspan> <tspan x="125" dy="14.4">7 branches, 55 leaves</tspan></text>
+  </g>
+  <g id="movement">
+    <rect x="270" y="185" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="211.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.movement</tspan> <tspan x="335" dy="15.6">(12 leaves)</tspan></text>
+  </g>
+  <g id="movement_leaves">
+    <rect x="480" y="80" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="98.27" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">walk</tspan> <tspan x="555" dy="15.6">run</tspan> <tspan x="555" dy="15.6">sprint</tspan> <tspan x="555" dy="15.6">jump</tspan> <tspan x="555" dy="15.6">+8 more</tspan></text>
+  </g>
+  <g id="offense">
+    <rect x="270" y="285" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="311.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.offense</tspan> <tspan x="335" dy="15.6">(11 leaves)</tspan></text>
+  </g>
+  <g id="offense_leaves">
+    <rect x="480" y="210" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="228.27" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">melee_strike</tspan> <tspan x="555" dy="15.6">combo</tspan> <tspan x="555" dy="15.6">heavy_attack</tspan> <tspan x="555" dy="15.6">ranged_shot</tspan> <tspan x="555" dy="15.6">+7 more</tspan></text>
+  </g>
+  <g id="defense">
+    <rect x="270" y="385" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="411.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.defense</tspan> <tspan x="335" dy="15.6">(11 leaves)</tspan></text>
+  </g>
+  <g id="defense_leaves">
+    <rect x="480" y="340" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="358.27" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">block</tspan> <tspan x="555" dy="15.6">parry</tspan> <tspan x="555" dy="15.6">dodge_iframes</tspan> <tspan x="555" dy="15.6">evade</tspan> <tspan x="555" dy="15.6">+7 more</tspan></text>
+  </g>
+  <g id="stealth">
+    <rect x="270" y="485" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="511.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.stealth</tspan> <tspan x="335" dy="15.6">(6 leaves)</tspan></text>
+  </g>
+  <g id="stealth_leaves">
+    <rect x="480" y="470" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="488.27" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">hide_in_cover</tspan> <tspan x="555" dy="15.6">sneak</tspan> <tspan x="555" dy="15.6">distract</tspan> <tspan x="555" dy="15.6">takedown</tspan> <tspan x="555" dy="15.6">+2 more</tspan></text>
+  </g>
+  <g id="interaction">
+    <rect x="270" y="585" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="611.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.interaction</tspan> <tspan x="335" dy="15.6">(9 leaves)</tspan></text>
+  </g>
+  <g id="interaction_leaves">
+    <rect x="480" y="600" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="618.27" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">pickup</tspan> <tspan x="555" dy="15.6">use_item</tspan> <tspan x="555" dy="15.6">craft</tspan> <tspan x="555" dy="15.6">talk</tspan> <tspan x="555" dy="15.6">+5 more</tspan></text>
+  </g>
+  <g id="traversal">
+    <rect x="270" y="685" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="711.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.traversal</tspan> <tspan x="335" dy="15.6">(3 leaves)</tspan></text>
+  </g>
+  <g id="traversal_leaves">
+    <rect x="480" y="730" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="763.87" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">push_pull</tspan> <tspan x="555" dy="15.6">hazard_avoid</tspan> <tspan x="555" dy="15.6">platform_ride</tspan></text>
+  </g>
+  <g id="narrative">
+    <rect x="270" y="785" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="335" y="811.67" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="335" dy="0">action.narrative</tspan> <tspan x="335" dy="15.6">(3 leaves)</tspan></text>
+  </g>
+  <g id="narrative_leaves">
+    <rect x="480" y="860" width="150" height="90" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="555" y="893.87" text-anchor="middle" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500"><tspan x="555" dy="0">dialog_choice</tspan> <tspan x="555" dy="15.6">reveal_clue</tspan> <tspan x="555" dy="15.6">accuse</tspan></text>
+  </g>
+  <g id="caption_16">
+    <text x="26.89" y="992.53" xml:space="preserve" fill="#F0F3F6" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="63.34" lengthAdjust="spacingAndGlyphs">Figure 8:</text>
+    <text x="90.23" y="992.53" xml:space="preserve" fill="#F0F3F6" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="572.87" lengthAdjust="spacingAndGlyphs"> concept ids are action.&lt;branch&gt;.&lt;name&gt;; each leaf has broader pointing at its branch</text>
+  </g>
+</svg>

@@ -38,3 +38,14 @@ Read `SPEC/README.md` first. `SPEC/02-flx-format.md` is normative; the schemas a
 
 Write scratch output outside the repository (for example under a temp directory you create); never commit generated
 `state.json` files except as test fixtures.
+
+## Docs, diagrams and brand
+
+- User and system docs: `README.md` and `docs/` (index in `docs/README.md`; user manual in `docs/usermanual/`).
+  Command output in docs is real; re-run the command and paste when the CLI changes.
+- Diagrams are code: `docs/diagrams/<area>/NN_name.py` (diagrams-as-code, theme `cyber_slate`). Regenerate with
+  `DIAGRAMS_AS_CODE=<checkout> docs/diagrams/render.sh`; lint with `docs/diagrams/render.sh docs/diagrams --lint`
+  (zero findings required). Commit the SVG and PNG beside each source.
+- Brand kit: `node tools/brand/gen.mjs` writes `docs/assets/` (logo, icon, social, `icons/`) and `assets/logo.*`
+  (needs `inkscape` for PNG; `--no-png` skips).
+- `docs/CHECKPOINT.md` and `docs/HANDOFF.md` are session notes; keep them free of absolute home paths and hostnames.

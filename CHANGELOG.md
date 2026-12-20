@@ -3,6 +3,17 @@
 All notable changes to this project are documented here. Format follows Keep a Changelog; versions follow semver.
 The FLX format version (`flx/1`) is separate from the package version.
 
+## [Unreleased]
+
+### Docs
+
+- Full documentation suite: `docs/` (getting started, purpose, architecture, CLI reference, how-to, seven-chapter user
+  manual, diagram gallery) and a rewritten root README.
+- Nine diagrams-as-code figures under `docs/diagrams/` (document kinds, state machine, projection pipeline, adapters,
+  gm ActionType tree, coverage flow, system context, architecture, sequence) with `render.sh`.
+- Brand kit: `tools/brand/gen.mjs`, `docs/assets/` and `assets/logo.*` (cyan swimlane/DAG emblem), eight subsystem icons.
+- `scripts/check.mjs` builds its forbidden patterns from parts so it no longer matches itself.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

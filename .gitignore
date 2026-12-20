@@ -5,3 +5,4 @@ coverage/
 .flx-scratch/
 /out/
 docs/screens/*.tmp
+__pycache__/

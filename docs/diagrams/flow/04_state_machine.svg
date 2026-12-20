@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 547" width="1905" height="820.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E5A3"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#00E5A3"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#181B20"/>
+  <path d="M 299.87 250 L 429.87 250" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 234.87 280 L 234.87 400" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 299.87 250 L 364.87 250 L 364.87 430 L 429.87 430" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 559.87 250 L 689.87 250" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 494.87 220 L 494.87 100" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 819.87 250 L 894.87 250 L 894.87 70 L 969.87 70" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 819.87 250 L 969.87 250" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 819.87 250 L 894.87 250 L 894.87 430 L 969.87 430" fill="none" stroke="#00E5A3" stroke-width="2" marker-end="url(#arrow)" />
+  <g class="badge">
+  <rect x="335.08" y="228" width="61.59" height="18" rx="9" fill="#2B313B" />
+  <text x="365.87" y="240.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">scheduled</text>
+</g>
+  <g class="badge">
+  <rect x="208.25" y="331" width="53.25" height="18" rx="9" fill="#2B313B" />
+  <text x="234.87" y="343.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">disabled</text>
+</g>
+  <g class="badge">
+  <rect x="336.86" y="331" width="56.02" height="18" rx="9" fill="#2B313B" />
+  <text x="364.87" y="343.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">cache hit</text>
+</g>
+  <g class="badge">
+  <rect x="607.15" y="241" width="35.45" height="18" rx="9" fill="#2B313B" />
+  <text x="624.87" y="253.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">start</text>
+</g>
+  <g class="badge">
+  <rect x="459.62" y="151" width="70.49" height="18" rx="9" fill="#2B313B" />
+  <text x="494.87" y="163.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">dependency</text>
+</g>
+  <g class="badge">
+  <rect x="881.59" y="151" width="26.56" height="18" rx="9" fill="#2B313B" />
+  <text x="894.87" y="163.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">ok</text>
+</g>
+  <g class="badge">
+  <rect x="903.31" y="241" width="37.11" height="18" rx="9" fill="#2B313B" />
+  <text x="921.87" y="253.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">error</text>
+</g>
+  <g class="badge">
+  <rect x="875.47" y="331" width="38.79" height="18" rx="9" fill="#2B313B" />
+  <text x="894.87" y="343.44" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">abort</text>
+</g>
+  <g id="planned">
+    <rect x="169.87" y="220" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="234.87" y="254.47" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">planned</text>
+  </g>
+  <g id="queued">
+    <rect x="429.87" y="220" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="494.87" y="254.47" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">queued</text>
+  </g>
+  <g id="blocked">
+    <rect x="429.87" y="40" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="494.87" y="74.47" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">blocked</text>
+  </g>
+  <g id="running">
+    <rect x="689.87" y="220" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <g class="icon icon-workflow" transform="translate(743.47, 229.8) scale(0.95)">
+  <rect x="3" y="3" width="6" height="6" rx="1" fill="none" stroke="#00E5A3" stroke-width="2"/>
+  <rect x="15" y="3" width="6" height="6" rx="1" fill="none" stroke="#00E5A3" stroke-width="2"/>
+  <rect x="9" y="15" width="6" height="6" rx="1" fill="none" stroke="#00E5A3" stroke-width="2"/>
+  <path d="M 6 9 V 12 H 12 V 15 M 18 9 V 12 H 12" fill="none" stroke="#00E5A3" stroke-width="2"/>
+</g>
+    <text x="754.87" y="266.87" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">running</text>
+  </g>
+  <g id="succeeded">
+    <rect x="969.87" y="40" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <g class="icon icon-shield_check" transform="translate(1023.47, 49.8) scale(0.95)">
+  <path d="M 12 2 L 20 6 V 12 C 20 17 12 22 12 22 C 12 22 4 17 4 12 V 6 Z" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linejoin="round"/>
+  <polyline points="9,12 11,14 15,9" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+    <text x="1034.87" y="86.87" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">succeeded</text>
+  </g>
+  <g id="failed">
+    <rect x="969.87" y="220" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <g class="icon icon-malware_scan" transform="translate(1023.47, 229.8) scale(0.95)">
+  <path d="M 4 8 V 4 H 8" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 16 4 H 20 V 8" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 4 16 V 20 H 8" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 16 20 H 20 V 16" fill="none" stroke="#00E5A3" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="12" cy="12" r="4" fill="none" stroke="#00E5A3" stroke-width="2"/>
+  <line x1="8" y1="12" x2="6" y2="12" stroke="#00E5A3" stroke-width="2"/>
+  <line x1="16" y1="12" x2="18" y2="12" stroke="#00E5A3" stroke-width="2"/>
+  <line x1="12" y1="8" x2="12" y2="6" stroke="#00E5A3" stroke-width="2"/>
+  <line x1="12" y1="16" x2="12" y2="18" stroke="#00E5A3" stroke-width="2"/>
+</g>
+    <text x="1034.87" y="266.87" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">failed</text>
+  </g>
+  <g id="cancelled">
+    <rect x="969.87" y="400" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="1034.87" y="434.47" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">cancelled</text>
+  </g>
+  <g id="skipped">
+    <rect x="169.87" y="400" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="234.87" y="434.47" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">skipped</text>
+  </g>
+  <g id="cached">
+    <rect x="429.87" y="400" width="130" height="60" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="494.87" y="434.47" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">cached</text>
+  </g>
+  <g id="caption_10">
+    <text x="60" y="502.53" xml:space="preserve" fill="#F0F3F6" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="63.34" lengthAdjust="spacingAndGlyphs">Figure 4:</text>
+    <text x="123.34" y="502.53" xml:space="preserve" fill="#F0F3F6" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="1086.4" lengthAdjust="spacingAndGlyphs"> main forward transitions. Terminal states: succeeded, cached, skipped (done OK); failed, cancelled (not done). Retries re-enter queued; the full table is in SPEC/02</text>
+  </g>
+</svg>

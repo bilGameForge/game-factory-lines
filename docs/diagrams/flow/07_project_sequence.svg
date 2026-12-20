@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 911 681" width="1366.5" height="1021.5">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E5A3"/>
+    </marker>
+    <marker id="arrow-tail" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 1 L 0 5 L 10 9 z" fill="#00E5A3"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#181B20"/>
+  <g id="polyline_1">
+    <path d="M 60 100.25 L 60 594.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_2">
+    <path d="M 264.39 100.25 L 264.39 594.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_3">
+    <path d="M 431.46 100.25 L 431.46 288.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_4">
+    <path d="M 431.46 309.25 L 431.46 321.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_5">
+    <path d="M 431.46 342.25 L 431.46 420.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_6">
+    <path d="M 431.46 441.25 L 431.46 519.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_7">
+    <path d="M 431.46 540.25 L 431.46 552.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_8">
+    <path d="M 431.46 573.25 L 431.46 594.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_9">
+    <path d="M 568.43 100.25 L 568.43 594.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_10">
+    <path d="M 692.43 100.25 L 692.43 594.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polyline_11">
+    <path d="M 816.43 100.25 L 816.43 594.25" fill="none" stroke="#00E5A3" stroke-width="1" stroke-dasharray="5,4" stroke-linejoin="round" />
+  </g>
+  <g id="polygon_12">
+    <path d="M 259.39 145.25 L 269.39 145.25 L 269.39 244.25 L 259.39 244.25 Z" fill="#2B313B" stroke="#00E5A3" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="polygon_13">
+    <path d="M 259.39 277.25 L 269.39 277.25 L 269.39 376.25 L 259.39 376.25 Z" fill="#2B313B" stroke="#00E5A3" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="polygon_14">
+    <path d="M 259.39 409.25 L 269.39 409.25 L 269.39 508.25 L 259.39 508.25 Z" fill="#2B313B" stroke="#00E5A3" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="polygon_15">
+    <path d="M 426.46 178.25 L 436.46 178.25 L 436.46 211.25 L 426.46 211.25 Z" fill="#2B313B" stroke="#00E5A3" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="polygon_16">
+    <path d="M 563.43 310.25 L 573.43 310.25 L 573.43 343.25 L 563.43 343.25 Z" fill="#2B313B" stroke="#00E5A3" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <g id="polygon_17">
+    <path d="M 687.43 442.25 L 697.43 442.25 L 697.43 475.25 L 687.43 475.25 Z" fill="#2B313B" stroke="#00E5A3" stroke-width="1.2" stroke-linejoin="round" />
+  </g>
+  <path d="M 60 145.25 L 252.91 145.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 259.39 145.25 L 251.29 148.49 L 251.29 142.01 Z" fill="#00E5A3" />
+  <path d="M 269.39 178.25 L 419.98 178.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 426.46 178.25 L 418.36 181.49 L 418.36 175.01 Z" fill="#00E5A3" />
+  <path d="M 426.46 211.25 L 269.39 211.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 277.49 208.01 L 269.39 211.25 L 277.49 214.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 259.39 244.25 L 60 244.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 68.1 241.01 L 60 244.25 L 68.1 247.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 60 277.25 L 252.91 277.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 259.39 277.25 L 251.29 280.49 L 251.29 274.01 Z" fill="#00E5A3" />
+  <path d="M 269.39 310.25 L 556.95 310.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 563.43 310.25 L 555.33 313.49 L 555.33 307.01 Z" fill="#00E5A3" />
+  <path d="M 563.43 343.25 L 269.39 343.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 277.49 340.01 L 269.39 343.25 L 277.49 346.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 259.39 376.25 L 60 376.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 68.1 373.01 L 60 376.25 L 68.1 379.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 60 409.25 L 252.91 409.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 259.39 409.25 L 251.29 412.49 L 251.29 406.01 Z" fill="#00E5A3" />
+  <path d="M 269.39 442.25 L 680.95 442.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 687.43 442.25 L 679.33 445.49 L 679.33 439.01 Z" fill="#00E5A3" />
+  <path d="M 687.43 475.25 L 269.39 475.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 277.49 472.01 L 269.39 475.25 L 277.49 478.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 259.39 508.25 L 60 508.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 68.1 505.01 L 60 508.25 L 68.1 511.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <path d="M 60 541.25 L 809.95 541.25" fill="none" stroke="#00E5A3" stroke-width="1.4" />
+  <path d="M 816.43 541.25 L 808.33 544.49 L 808.33 538.01 Z" fill="#00E5A3" />
+  <path d="M 816.43 574.25 L 60 574.25" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-dasharray="5,5" />
+  <path d="M 68.1 571.01 L 60 574.25 L 68.1 577.49" fill="none" stroke="#00E5A3" stroke-width="1.4" stroke-linejoin="miter" stroke-linecap="round" />
+  <g id="path_18">
+    <path d="M 53 47 C 53 50.87 56.13 54 60 54 C 63.87 54 67 50.87 67 47 C 67 43.13 63.87 40 60 40 C 56.13 40 53 43.13 53 47 M 60 54 L 60 68 M 48 59 L 72 59 M 60 68 L 50 80 M 60 68 L 70 80" fill="none" stroke="#00E5A3" stroke-width="1.6" stroke-linejoin="round" />
+  </g>
+  <g id="text_19">
+    <text x="60" y="96.6" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" text-anchor="middle">User</text>
+  </g>
+  <g id="shape_20">
+    <rect x="216.39" y="56.25" width="96" height="44" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="264.39" y="82.72" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">flx CLI</text>
+  </g>
+  <g id="shape_21">
+    <rect x="370.49" y="56.25" width="121.94" height="44" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="431.46" y="82.72" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">tracker adapter</text>
+  </g>
+  <g id="shape_22">
+    <rect x="520.43" y="56.25" width="96" height="44" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="568.43" y="82.72" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">validator</text>
+  </g>
+  <g id="shape_23">
+    <rect x="644.43" y="56.25" width="96" height="44" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="692.43" y="82.72" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">projector</text>
+  </g>
+  <g id="shape_24">
+    <rect x="768.43" y="56.25" width="96" height="44" rx="6" fill="#2B313B" stroke="#00E5A3" stroke-width="2" />
+    <text x="816.43" y="82.72" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="500" text-anchor="middle">web page</text>
+  </g>
+  <g id="text_53">
+    <text x="159.69" y="137.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">flx adapt tracker .tracker --out .flx</text>
+  </g>
+  <g id="text_54">
+    <text x="347.92" y="170.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">adaptTracker(path)</text>
+  </g>
+  <g id="text_55">
+    <text x="347.93" y="203.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">events + skeleton factory</text>
+  </g>
+  <g id="text_56">
+    <text x="159.69" y="236.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">4 events written</text>
+  </g>
+  <g id="text_57">
+    <text x="159.69" y="269.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">flx validate .flx</text>
+  </g>
+  <g id="text_58">
+    <text x="416.41" y="302.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">schema + semantic checks</text>
+  </g>
+  <g id="text_59">
+    <text x="416.41" y="335.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">0 errors</text>
+  </g>
+  <g id="text_60">
+    <text x="159.7" y="368.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">ok</text>
+  </g>
+  <g id="text_61">
+    <text x="159.69" y="401.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">flx project . --out state.json</text>
+  </g>
+  <g id="text_62">
+    <text x="478.41" y="434.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">project(factory, events)</text>
+  </g>
+  <g id="text_63">
+    <text x="478.41" y="467.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">flx.state</text>
+  </g>
+  <g id="text_64">
+    <text x="159.7" y="500.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">2 stations, 0 anomalies</text>
+  </g>
+  <g id="text_65">
+    <text x="438.21" y="533.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">load state.json</text>
+  </g>
+  <g id="text_66">
+    <text x="438.21" y="566.88" fill="#F0F3F6" font-family="Inter, 'DejaVu Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" text-anchor="middle">swimlanes rendered</text>
+  </g>
+  <g id="caption_67">
+    <text x="243.58" y="636.78" xml:space="preserve" fill="#F0F3F6" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" font-weight="700" textLength="63.34" lengthAdjust="spacingAndGlyphs">Figure 7:</text>
+    <text x="306.92" y="636.78" xml:space="preserve" fill="#F0F3F6" font-family="'STIX Two Text', 'Times New Roman', Times, 'Liberation Serif', serif" font-size="15" textLength="360.22" lengthAdjust="spacingAndGlyphs"> the three-step loop: adapt, validate, project, then view</text>
+  </g>
+</svg>

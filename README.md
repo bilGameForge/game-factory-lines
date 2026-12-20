@@ -1,45 +1,44 @@
+<p align="center"><img src="docs/assets/logo.svg" alt="game-factory-lines: FLX flx/1, events become swimlanes" width="900"></p>
+
 # game-factory-lines
 
-FLX (Factory Line eXchange, `flx/1`): a small, JSON-native format for describing a game factory (lines, stations,
+FLX (Factory Line eXchange, `flx/1`) is a small, JSON-native format for describing a game factory (lines, stations,
 machines), what happened on it (events), what was decided about it (records), what the game itself is made of
 (mechanics), and the state derived from all of that. This repo owns the format, a zero-dependency validator and
-projector, adapters for existing tools, and the visualizer.
+projector, adapters for existing tools, the `flx` CLI and a static swimlane view.
 
 - Zero dependencies. Node >= 20, ESM.
 - Append-only, one writer per file, deterministic projection.
 - Ontology-grounded: core classes sit under BFO with CCO anchors; extension packs for game-factory (`gf`),
   game-pipeline (`gp`), audio-build (`ab`), ai-audio (`aa`), foreman (`fm`), gateway (`gw`) and game mechanics (`gm`).
 
-Specification: [SPEC/README.md](SPEC/README.md).
+<p align="center"><a href="docs/diagrams/flow/05_projection_pipeline.png"><img src="docs/diagrams/flow/05_projection_pipeline.png" alt="Event to state projection pipeline" width="900"></a></p>
 
-## Quick start
+## Getting Started
 
 ```sh
-npm run verify                                   # hygiene check + tests
+npm run verify                                   # hygiene check + 61 tests
 node bin/flx validate examples/pallet-runner     # validate the example factory, events and records
 node bin/flx project examples/pallet-runner --out state.json
 node bin/flx game coverage examples/pallet-runner/game.json
-node bin/flx game coverage examples/shinobi-rx/game.json
 ```
 
-Open `web/index.html` in a browser and load `state.json` to see the line swimlanes.
+Open `web/index.html` in a browser and load `state.json` to see the line swimlanes. Link the CLI with `npm link`, or
+call `node bin/flx`. The full walkthrough is in [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
-Link the CLI with `npm link`, or call `node bin/flx`.
+## Documentation
 
-## CLI
-
-```
-flx validate <file|dir>...   [--factory f.json] [--lenient]
-flx project <dir>            [--out state.json] [--now ISO]
-flx adapt <tracker|game-pipeline|audio-build> <path>  [--factory id] [--out dir] [--at ISO] [--line id] [--ledger] [--state]
-flx export scene-ir <factory.json>  [--state state.json] [--out file] [--properties]
-flx game coverage <game.json> [--strict] [--root dir]
-flx init [dir]               [--factory id] [--force]
-flx serve                    (stub; planned http://127.0.0.1:4790)
-```
-
-Every command takes `--json` and then prints one line `{ok, data, error, next}`. Exit codes: 0 ok, 1 failed,
-2 usage or bad input, 3 not found, 4 conflict.
+| Read | For |
+|---|---|
+| [docs/README.md](docs/README.md) | index and reading order |
+| [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) | prerequisites, install, verify, first run |
+| [docs/purpose.md](docs/purpose.md) | problem, tenets, non-goals, trust boundaries |
+| [docs/architecture.md](docs/architecture.md) | layers, components, formats, decisions, all system diagrams |
+| [docs/running.md](docs/running.md) | CLI reference, exit codes, JSON envelope |
+| [docs/how-to.md](docs/how-to.md) | copy-pasteable recipes |
+| [docs/usermanual/README.md](docs/usermanual/README.md) | seven-chapter user manual |
+| [docs/diagrams/README.md](docs/diagrams/README.md) | gallery of every figure |
+| [SPEC/README.md](SPEC/README.md) | the normative specification |
 
 ## Document kinds
 
@@ -65,8 +64,16 @@ web/        static swimlane page
 examples/   pallet-runner (factory, events, records, game), shinobi-rx (game)
 scripts/    repository hygiene check
 test/       node --test suite
-docs/       checkpoint notes for contributors
+tools/      brand kit generator
+docs/       user and system documentation, diagrams, brand assets
 ```
+
+## Family
+
+Part of the game-factory family: the [handbook](https://github.com/bsommers/game-factory-handbook) is the guided
+tour; siblings are [game-factory](https://github.com/bsommers/game-factory),
+[game-factory-foreman](https://github.com/bsommers/game-factory-foreman) and
+[game-factory-gateway](https://github.com/bsommers/game-factory-gateway).
 
 ## Status
 

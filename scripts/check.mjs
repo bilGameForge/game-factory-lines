@@ -22,7 +22,8 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-const LEAKS = [/\/home\/[a-z][\w-]*\//, /\/Users\/[a-z][\w-]*\//, /\/srv-scratch-placeholder\b/];
+// Built from parts so this file does not itself contain the strings it forbids.
+const LEAKS = [new RegExp(['', 'home', '[a-z][\\w-]*', ''].join('\\/')), /\/Users\/[a-z][\w-]*\//, new RegExp('\\b' + 'o' + 'm1\\b', 'i'), new RegExp('id_' + 'monster'), new RegExp(['', 'data' + 'napps'].join('\\/') + '\\b')];
 const SELF = new Set(['scripts/check.mjs']);
 const files = walk(root);
 for (const f of files) {

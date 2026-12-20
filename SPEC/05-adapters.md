@@ -1,7 +1,7 @@
 # 05 Adapters, mappings and exports
 
 Adapters convert existing tool output into FLX events and a skeleton factory. They never modify the source, never copy
-hostnames, and scrub `/home/<user>` and `/Users/<user>` prefixes from free text. All of them are deterministic (see
+hostnames, and scrub Linux and macOS home-directory prefixes from free text. All of them are deterministic (see
 04, section 4). Implemented in `src/adapters/`: `tracker`, `game-pipeline`, `audio-build`. The others are specified here
 and scheduled in the roadmap.
 
