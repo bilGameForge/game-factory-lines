@@ -3,6 +3,7 @@
 # Usage: render.sh [dir|script] [--lint]
 # Locates diagrams-as-code via $DIAGRAMS_AS_CODE (a checkout) or an installed `diagrams-as-code`.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 target="${1:-$here}"
 mode="render"
