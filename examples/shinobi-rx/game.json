@@ -1,0 +1,452 @@
+{
+  "flx": 1,
+  "kind": "flx.game",
+  "id": "shinobi-rx",
+  "title": "Shinobi-Rx",
+  "description": "Stealth alchemy mission game on Godot 4. Mechanics model grounded in the real code; combat3d, boss3d and ai3d are present as tested library modules but are not wired into the mission scene yet, which the statuses and notes say plainly.",
+  "repo": "Shinobi-Rx",
+  "genre": [
+    "gm:genre.stealth",
+    "gm:genre.action_adventure"
+  ],
+  "vocab": [
+    {
+      "prefix": "flx",
+      "version": "1.0.0"
+    },
+    {
+      "prefix": "gf",
+      "version": "1.0.0"
+    },
+    {
+      "prefix": "gm",
+      "version": "1.0.0"
+    }
+  ],
+  "modes": [
+    {
+      "id": "mission",
+      "label": "Mission",
+      "description": "Find the ingredient, craft at the alembic, gather the reagent, deliver to extraction without being spotted."
+    }
+  ],
+  "levels": [
+    {
+      "id": "sagano-bamboo",
+      "label": "Bamboo Sea of Sagano",
+      "mode": "mission",
+      "file": "shinobi-rx/game/data/levels/sagano-bamboo.json"
+    },
+    {
+      "id": "castle-courtyard",
+      "label": "Castle courtyard",
+      "mode": "mission",
+      "file": "shinobi-rx/game/data/levels/castle-courtyard.json"
+    }
+  ],
+  "entities": [
+    {
+      "id": "player",
+      "type": "gm:PlayerCharacter",
+      "label": "Shinobi (cast: neo, kiko, benkai, ned)",
+      "description": "Third-person player driven by the locomotion3d core.",
+      "resources": {
+        "resource.alert_level": {
+          "max": 1,
+          "start": 0,
+          "note": "Guard alert meter, 0..1; full alert catches the player."
+        }
+      },
+      "abilities": [
+        "walk",
+        "run",
+        "sprint",
+        "jump",
+        "dodge",
+        "hide-in-cover",
+        "pickup-item",
+        "craft-tonic",
+        "deliver-reagent"
+      ],
+      "file": "shinobi-rx/game/scripts/player.gd"
+    },
+    {
+      "id": "guard",
+      "type": "gm:Enemy",
+      "label": "Patrol guard",
+      "description": "View-cone guard that fills an alert meter while it sees the player.",
+      "abilities": [
+        "guard-detect"
+      ],
+      "file": "shinobi-rx/game/scripts/mission/guard.gd"
+    },
+    {
+      "id": "boss-hydra",
+      "type": "gm:Boss",
+      "label": "Hydra (boss3d library)",
+      "description": "boss3d port; simulated in tests, not placed in any mission.",
+      "abilities": [
+        "boss-zone-attack"
+      ],
+      "file": "shinobi-rx/game/scripts/boss/boss3d.gd"
+    },
+    {
+      "id": "duelist",
+      "type": "gm:Character",
+      "label": "combat3d duelist (library fixture)",
+      "description": "The fighter used by the pinned combat3d duel tests; not a mission character.",
+      "abilities": [
+        "melee-strike",
+        "block"
+      ],
+      "file": "shinobi-rx/game/scripts/combat/combat3d.gd"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "walk",
+      "action": "gm:action.movement.walk",
+      "label": "Walk",
+      "status": "tested",
+      "params": {
+        "walkSpeed": 2.2
+      },
+      "implementedBy": [
+        {
+          "module": "gf:locomotion3d",
+          "ref": "walk",
+          "file": "shinobi-rx/game/scripts/locomotion/locomotion_core.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/locomotion/test_core.gd::test_state_ladder_and_speeds"
+      ]
+    },
+    {
+      "id": "run",
+      "action": "gm:action.movement.run",
+      "label": "Run",
+      "status": "tested",
+      "params": {
+        "runSpeed": 5.2
+      },
+      "implementedBy": [
+        {
+          "module": "gf:locomotion3d",
+          "ref": "run",
+          "file": "shinobi-rx/game/scripts/locomotion/locomotion_core.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/locomotion/test_core.gd::test_state_ladder_and_speeds"
+      ]
+    },
+    {
+      "id": "sprint",
+      "action": "gm:action.movement.sprint",
+      "label": "Sprint",
+      "status": "tested",
+      "params": {
+        "sprintSpeed": 8.0
+      },
+      "implementedBy": [
+        {
+          "module": "gf:locomotion3d",
+          "ref": "sprint",
+          "file": "shinobi-rx/game/scripts/locomotion/locomotion_core.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/locomotion/test_core.gd::test_state_ladder_and_speeds"
+      ]
+    },
+    {
+      "id": "jump",
+      "action": "gm:action.movement.jump",
+      "label": "Jump",
+      "status": "tested",
+      "params": {
+        "speed": 9.0,
+        "coyoteTime": 0.1,
+        "bufferTime": 0.12,
+        "airJumps": 0
+      },
+      "implementedBy": [
+        {
+          "module": "gf:locomotion3d",
+          "ref": "jump",
+          "file": "shinobi-rx/game/scripts/locomotion/locomotion_core.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/locomotion/test_core.gd::test_jump_apex_and_events"
+      ]
+    },
+    {
+      "id": "dodge",
+      "action": "gm:action.movement.dodge_roll",
+      "label": "Dodge roll",
+      "status": "tested",
+      "params": {
+        "distance": 4.0,
+        "duration": 0.5,
+        "iframeStart": 0.05,
+        "iframeEnd": 0.3,
+        "cooldown": 0.25
+      },
+      "effects": [
+        {
+          "type": "gm:effect.invulnerable",
+          "duration": 0.25
+        }
+      ],
+      "implementedBy": [
+        {
+          "module": "gf:locomotion3d",
+          "ref": "dodge",
+          "file": "shinobi-rx/game/scripts/locomotion/locomotion_core.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/locomotion/test_core.gd::test_dodge_distance_exact"
+      ],
+      "notes": "i-frames exist in the locomotion core; no mission enemy deals damage yet."
+    },
+    {
+      "id": "hide-in-cover",
+      "action": "gm:action.stealth.hide_in_cover",
+      "label": "Hide in cover",
+      "status": "tested",
+      "implementedBy": [
+        {
+          "module": "gf:ai3d",
+          "ref": "perception",
+          "file": "shinobi-rx/game/scripts/mission/guard.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_play.gd::test_cover_hides_player",
+        "shinobi-rx/game/tests/test_mission_play.gd::test_castle_keep_blocks_sight"
+      ],
+      "notes": "Cover and walls block the guard line of sight; guard.gd uses its own view-cone code, not the ai3d module."
+    },
+    {
+      "id": "guard-detect",
+      "action": "gm:action.stealth.detection_alert",
+      "label": "Guard detection and alert meter",
+      "status": "tested",
+      "params": {
+        "meter": "0..1",
+        "fills": "while seen",
+        "decays": "otherwise"
+      },
+      "implementedBy": [
+        {
+          "module": "gf:ai3d",
+          "ref": "perception",
+          "file": "shinobi-rx/game/scripts/mission/guard_vision.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/test_guard_vision.gd::test_in_cone",
+        "shinobi-rx/game/tests/test_guard_vision.gd::test_step_alert",
+        "shinobi-rx/game/tests/test_mission_play.gd::test_exposed_player_is_caught"
+      ]
+    },
+    {
+      "id": "pickup-item",
+      "action": "gm:action.interaction.pickup",
+      "label": "Pick up item",
+      "status": "tested",
+      "implementedBy": [
+        {
+          "module": "gf:level3d",
+          "ref": "triggers",
+          "file": "shinobi-rx/game/scripts/mission/pickup.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_state.gd::test_craft_after_fiber"
+      ]
+    },
+    {
+      "id": "craft-tonic",
+      "action": "gm:action.interaction.craft",
+      "label": "Craft at the alembic",
+      "status": "tested",
+      "implementedBy": [
+        {
+          "module": "gf:level3d",
+          "ref": "triggers",
+          "file": "shinobi-rx/game/scripts/hub/craft_station.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/test_craft_station.gd::test_scout_tonic_crafts",
+        "shinobi-rx/game/tests/test_craft_station.gd::test_empty_inputs_reject",
+        "shinobi-rx/game/tests/test_mission_state.gd::test_craft_without_fiber_fails"
+      ]
+    },
+    {
+      "id": "deliver-reagent",
+      "action": "gm:action.interaction.deliver",
+      "label": "Deliver reagent at extraction",
+      "status": "tested",
+      "implementedBy": [
+        {
+          "module": "gf:level3d",
+          "ref": "triggers",
+          "file": "shinobi-rx/game/scripts/mission/mission_state.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_state.gd::test_deliver_needs_tonic_and_lotus",
+        "shinobi-rx/game/tests/test_mission_play.gd::test_full_loop_wins"
+      ]
+    },
+    {
+      "id": "boss-zone-attack",
+      "action": "gm:action.offense.area_attack",
+      "label": "Boss zone attack (library only)",
+      "status": "implemented",
+      "effects": [
+        {
+          "type": "gm:effect.damage",
+          "damageType": "gm:damage.physical"
+        }
+      ],
+      "implementedBy": [
+        {
+          "module": "gf:boss3d",
+          "ref": "zone",
+          "file": "shinobi-rx/game/scripts/boss/boss3d.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/boss/test_boss3d.gd::test_zone_geometry"
+      ],
+      "notes": "Tested as a deterministic simulation (hash parity with the JS reference). Not wired into any mission scene, and the player has no counter yet."
+    },
+    {
+      "id": "melee-strike",
+      "action": "gm:action.offense.melee_strike",
+      "label": "Melee strike (combat3d library)",
+      "status": "implemented",
+      "effects": [
+        {
+          "type": "gm:effect.damage",
+          "damageType": "gm:damage.physical"
+        }
+      ],
+      "counters": [
+        "block"
+      ],
+      "implementedBy": [
+        {
+          "module": "gf:combat3d",
+          "ref": "move",
+          "file": "shinobi-rx/game/scripts/combat/combat3d.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/combat/test_combat3d.gd::test_frame_semantics_first_hit_lands_on_startup_frame"
+      ],
+      "notes": "Library only: exercised by pinned duel hashes, not bound to player input or mission enemies."
+    },
+    {
+      "id": "block",
+      "action": "gm:action.defense.block",
+      "label": "Block (combat3d library)",
+      "status": "implemented",
+      "effects": [
+        {
+          "type": "gm:effect.blockstun"
+        }
+      ],
+      "implementedBy": [
+        {
+          "module": "gf:combat3d",
+          "ref": "block",
+          "file": "shinobi-rx/game/scripts/combat/combat3d.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/combat/test_combat3d.gd::test_pinned_duel_hash_6fedb1fe"
+      ],
+      "notes": "Library only, as melee-strike."
+    }
+  ],
+  "rules": [
+    {
+      "id": "caught-on-full-alert",
+      "text": "The mission fails with phase 'caught' when a guard spots the player (alert meter full).",
+      "status": "tested",
+      "implementedBy": [
+        {
+          "module": "gf:ai3d",
+          "ref": "perception",
+          "file": "shinobi-rx/game/scripts/mission/mission_state.gd"
+        }
+      ],
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_state.gd::test_catch_and_fall",
+        "shinobi-rx/game/tests/test_mission_play.gd::test_exposed_player_is_caught"
+      ]
+    },
+    {
+      "id": "fall-fails-mission",
+      "text": "Falling out of the level fails the mission with phase 'fell'.",
+      "status": "tested",
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_play.gd::test_falling_fails"
+      ],
+      "implementedBy": [
+        {
+          "module": "gf:level3d",
+          "ref": "triggers",
+          "file": "shinobi-rx/game/scripts/mission/mission_state.gd"
+        }
+      ]
+    },
+    {
+      "id": "deliver-needs-tonic-and-reagent",
+      "text": "Delivery needs the crafted product plus the reagent goal count (3 night-lotus on Sagano).",
+      "status": "tested",
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_state.gd::test_deliver_needs_tonic_and_lotus"
+      ],
+      "implementedBy": [
+        {
+          "module": "gf:level3d",
+          "ref": "triggers",
+          "file": "shinobi-rx/game/scripts/mission/mission_state.gd"
+        }
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "sagano-loop",
+      "kind": "gm:objective.deliver",
+      "label": "Craft the scout tonic, gather 3 night-lotus, deliver",
+      "mode": "mission",
+      "status": "tested",
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_play.gd::test_full_loop_wins",
+        "shinobi-rx/game/tests/test_sagano_bot.gd::test_sagano_bot_clears_seed_1"
+      ],
+      "file": "shinobi-rx/game/data/missions/sagano.json"
+    },
+    {
+      "id": "castle-loop",
+      "kind": "gm:objective.deliver",
+      "label": "Castle mission loop",
+      "mode": "mission",
+      "status": "tested",
+      "tests": [
+        "shinobi-rx/game/tests/test_mission_play.gd::test_castle_full_loop_wins"
+      ],
+      "file": "shinobi-rx/game/data/missions/castle.json"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "game-factory-lines",
+  "version": "0.1.0",
+  "description": "FLX (Factory Line eXchange, flx/1): common ontology, taxonomies, factory graph, execution events and records for game factories; validator, adapters and visualizer.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": { "flx": "bin/flx" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "schemas", "vocab", "web", "examples", "SPEC"],
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/check.mjs",
+    "verify": "node scripts/check.mjs && node --test"
+  }
+}

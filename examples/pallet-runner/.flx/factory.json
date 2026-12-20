@@ -1,0 +1,51 @@
+{
+  "flx": 1,
+  "kind": "flx.factory",
+  "id": "pallet-runner",
+  "title": "Pallet Runner",
+  "description": "A small arcade girder-climb game: three runner builds dodge rolling drums up a warehouse. Worked example of an FLX factory with art, audio, level, build and QA lines.",
+  "meta": { "repo": "pallet-runner", "engine": "web-canvas" },
+  "vocab": [
+    { "prefix": "flx", "version": "1.0.0" },
+    { "prefix": "gf", "version": "1.0.0" },
+    { "prefix": "ab", "version": "1.0.0" },
+    { "prefix": "aa", "version": "1.0.0" },
+    { "prefix": "gp", "version": "1.0.0" }
+  ],
+  "lines": [
+    { "id": "art", "label": "Art", "type": "flx:line.art" },
+    { "id": "audio", "label": "Audio", "type": "flx:line.audio" },
+    { "id": "level", "label": "Levels", "type": "flx:line.level" },
+    { "id": "build", "label": "Build and release", "type": "flx:line.build-release" },
+    { "id": "qa", "label": "QA", "type": "flx:line.qa" }
+  ],
+  "stations": [
+    { "id": "runner_sprites", "line": "art", "type": "flx:station.generate", "label": "Runner sprites", "machine": { "service": "game-factory", "capability": "web.sprites" }, "ports": { "out": [{ "id": "sheet", "type": "flx:artifact.image.sprite" }] } },
+    { "id": "drum_sprites", "line": "art", "type": "flx:station.generate", "label": "Drum sprites", "machine": { "service": "game-factory", "capability": "web.sprites" }, "ports": { "out": [{ "id": "sheet", "type": "flx:artifact.image.sprite" }] } },
+    { "id": "warehouse_bg", "line": "art", "type": "flx:station.generate", "label": "Warehouse background", "machine": { "service": "game-factory", "capability": "web.backgrounds" }, "ports": { "out": [{ "id": "layers", "type": "flx:artifact.image.texture" }] } },
+    { "id": "sfx_bank", "line": "audio", "type": "ab:build_asset", "label": "SFX bank", "machine": { "service": "audio-build", "capability": "build" }, "params": { "manifest": "audio.toml" }, "ports": { "out": [{ "id": "clips", "type": "flx:artifact.audio.sfx" }] } },
+    { "id": "music_loop", "line": "audio", "type": "aa:generate_music", "label": "Warehouse music loop", "machine": { "service": "ai-audio", "capability": "generate-music" }, "params": { "kind": "loop", "duration_seconds": 30 }, "ports": { "out": [{ "id": "loop", "type": "flx:artifact.audio.music" }] } },
+    { "id": "stage_layout", "line": "level", "type": "flx:station.generate", "label": "Stage layout", "ports": { "out": [{ "id": "stage", "type": "flx:artifact.level" }] } },
+    { "id": "hazard_catalog", "line": "level", "type": "flx:station.validate", "label": "Hazard catalog check", "ports": { "in": [{ "id": "stage", "type": "flx:artifact.level" }] } },
+    { "id": "stage_validate", "line": "level", "type": "flx:station.validate", "label": "Stage validation", "ports": { "in": [{ "id": "stage", "type": "flx:artifact.level" }] } },
+    { "id": "unit_tests", "line": "qa", "type": "flx:station.validate", "label": "Unit tests", "machine": { "service": "ci", "capability": "npm-test" } },
+    { "id": "botplay", "line": "qa", "type": "flx:station.validate", "label": "Botplay balance run", "machine": { "service": "game-factory", "capability": "botplay" } },
+    { "id": "web_bundle", "line": "build", "type": "flx:station.build", "label": "Web bundle", "ports": { "in": [{ "id": "sprites", "type": "flx:artifact.image" }, { "id": "audio", "type": "flx:artifact.audio", "optional": true }, { "id": "stage", "type": "flx:artifact.level" }] }, "machine": { "service": "ci", "capability": "build-web" } },
+    { "id": "site_pages", "line": "build", "type": "flx:station.publish", "label": "Pages site", "machine": { "service": "ci", "capability": "deploy-pages" } }
+  ],
+  "edges": [
+    { "id": "e_sprites_bundle", "from": "runner_sprites.sheet", "to": "web_bundle.sprites", "type": "flx:dataflow" },
+    { "id": "e_stage_hazards", "from": "stage_layout.stage", "to": "hazard_catalog.stage", "type": "flx:dataflow" },
+    { "id": "e_stage_validate", "from": "stage_layout.stage", "to": "stage_validate.stage", "type": "flx:dataflow" },
+    { "id": "e_stage_bundle", "from": "stage_layout.stage", "to": "web_bundle.stage", "type": "flx:dataflow" },
+    { "id": "e_sfx_bundle", "from": "sfx_bank.clips", "to": "web_bundle.audio", "type": "flx:dataflow" },
+    { "id": "e_validate_bundle", "from": "stage_validate.done", "to": "web_bundle.start", "type": "flx:dependsOn" },
+    { "id": "e_tests_bundle", "from": "unit_tests.done", "to": "web_bundle.start", "type": "flx:dependsOn" },
+    { "id": "e_bundle_site", "from": "web_bundle.done", "to": "site_pages.start", "type": "flx:dependsOn" },
+    { "id": "e_bot_site", "from": "botplay.done", "to": "site_pages.start", "type": "flx:feeds" }
+  ],
+  "artifacts": [
+    { "id": "runner_sheet", "type": "flx:artifact.image.sprite", "path": "src/ui/runner-sprites.js", "producedBy": "runner_sprites.sheet" },
+    { "id": "stage_json", "type": "flx:artifact.level", "path": "data/stages/high-bay-bulk-aisle.json", "producedBy": "stage_layout.stage" }
+  ]
+}

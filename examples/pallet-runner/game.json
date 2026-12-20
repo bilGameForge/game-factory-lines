@@ -1,0 +1,160 @@
+{
+  "flx": 1,
+  "kind": "flx.game",
+  "id": "pallet-runner",
+  "title": "Pallet Runner",
+  "description": "Arcade ladder climber: a cast member runs girder tiers, climbs ladders to the top and dodges rolling pill drums. One stage and one hazard kind are playable; four more hazard kinds are catalogued in the schema but have no behaviour yet, so coverage reports them honestly.",
+  "repo": "pallet-runner",
+  "genre": ["gm:genre.arcade_climber", "gm:genre.platformer"],
+  "vocab": [
+    { "prefix": "flx", "version": "1.0.0" },
+    { "prefix": "gf", "version": "1.0.0" },
+    { "prefix": "gm", "version": "1.0.0" }
+  ],
+  "modes": [
+    { "id": "climb", "label": "Climb", "description": "Reach the top tier before the time limit without touching a drum." }
+  ],
+  "levels": [
+    { "id": "high-bay-bulk-aisle", "label": "High-bay bulk aisle", "mode": "climb", "file": "data/stages/high-bay-bulk-aisle.json" }
+  ],
+  "entities": [
+    {
+      "id": "runner-neo", "type": "gm:PlayerCharacter", "label": "Neo (speed)",
+      "description": "climbMul 1.15, jumpMul 1.1, no stun charge, no auto-smash.",
+      "resources": { "resource.health": { "max": 1, "start": 1, "note": "One-hit kill (TUNING.playerHp 1)." } },
+      "abilities": ["run", "jump", "climb-ladder"],
+      "file": "data/runner-cast.json"
+    },
+    {
+      "id": "runner-kiko", "type": "gm:PlayerCharacter", "label": "Kiko (utility)",
+      "description": "jumpMul 1.25, starts with one stun charge.",
+      "resources": { "resource.charges": { "max": 1, "start": 1, "note": "Stun charge absorbs one drum hit." } },
+      "abilities": ["run", "jump", "climb-ladder", "stun-charge"],
+      "file": "data/runner-cast.json"
+    },
+    {
+      "id": "runner-benkai", "type": "gm:PlayerCharacter", "label": "Benkai (bruiser)",
+      "description": "climbMul 0.85, jumpMul 0.9, auto-smashes small smashable drums.",
+      "abilities": ["run", "jump", "climb-ladder", "auto-smash"],
+      "file": "data/runner-cast.json"
+    },
+    {
+      "id": "pill-drum", "type": "gm:Hazard", "label": "Pill drum",
+      "description": "Rolling drum (pill-drum-a speed 70 smashable; pill-drum-b speed 55 not smashable).",
+      "abilities": ["drum-contact"],
+      "file": "data/hazards/pill-drum-a.json"
+    },
+    {
+      "id": "pallet-jack", "type": "gm:Hazard", "label": "Pallet jack (catalogued only)",
+      "abilities": ["pallet-jack-contact"]
+    },
+    {
+      "id": "toxin-spark", "type": "gm:Hazard", "label": "Toxin spark (catalogued only)",
+      "abilities": ["toxin-spark-contact"]
+    },
+    {
+      "id": "shuriken", "type": "gm:Hazard", "label": "Shuriken (catalogued only)",
+      "abilities": ["shuriken-contact"]
+    },
+    {
+      "id": "powder-keg", "type": "gm:Hazard", "label": "Powder keg (catalogued only)",
+      "abilities": ["powder-keg-contact"]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "run", "action": "gm:action.movement.run", "label": "Run along girders", "status": "tested",
+      "implementedBy": [{ "module": "gf:platformer_physics", "ref": "run", "file": "src/lib/platformer-physics.js" }],
+      "tests": ["test/lib/platformer-physics.test.mjs"]
+    },
+    {
+      "id": "jump", "action": "gm:action.movement.jump", "label": "Jump", "status": "tested",
+      "params": { "castScaling": "jumpMul" },
+      "implementedBy": [{ "module": "gf:platformer_physics", "ref": "jump", "file": "src/lib/platformer-physics.js" }],
+      "tests": [
+        "test/lib/platformer-physics.test.mjs",
+        "test/sim/game.test.mjs::cast climbMul/jumpMul change physics: Kiko jumps higher, Benkai climbs slower than Neo"
+      ]
+    },
+    {
+      "id": "climb-ladder", "action": "gm:action.movement.climb", "label": "Climb ladder (safe zone)", "status": "tested",
+      "params": { "castScaling": "climbMul", "safeWhileClimbing": true },
+      "implementedBy": [{ "module": "gf:platformer_physics", "ref": "ladder", "file": "src/sim/game.js" }],
+      "tests": ["test/sim/game.test.mjs::climbing a ladder is a safe zone: a drum overlapping the player mid-climb never kills"]
+    },
+    {
+      "id": "stun-charge", "action": "gm:action.defense.stun_charge", "label": "Stun charge (Kiko)", "status": "tested",
+      "params": { "stunSec": 0.6, "charges": 1 },
+      "effects": [{ "type": "gm:effect.stun", "duration": 0.6 }, { "type": "gm:effect.invulnerable", "duration": 0.6 }],
+      "implementedBy": [{ "module": "gf:hazard_kit", "ref": "registry", "file": "src/sim/game.js" }],
+      "tests": ["test/sim/game.test.mjs::Kiko absorbs one hit with a stun charge instead of dying"]
+    },
+    {
+      "id": "auto-smash", "action": "gm:action.defense.auto_smash", "label": "Auto-smash small drums (Benkai)", "status": "tested",
+      "effects": [{ "type": "gm:effect.kill" }],
+      "implementedBy": [{ "module": "gf:hazard_kit", "ref": "registry", "file": "src/sim/game.js" }],
+      "tests": [
+        "test/sim/game.test.mjs::Benkai auto-smashes a smashable drum harmlessly and keeps going",
+        "test/sim/game.test.mjs::Benkai does NOT auto-smash a non-smashable drum (still dies)"
+      ]
+    },
+    {
+      "id": "drum-contact", "action": "gm:action.offense.hazard_contact", "label": "Pill drum contact", "status": "tested",
+      "params": { "damage": 1, "speedA": 70, "speedB": 55 },
+      "effects": [{ "type": "gm:effect.kill", "damageType": "gm:damage.lethal" }],
+      "counters": ["jump", "climb-ladder", "stun-charge", "auto-smash"],
+      "implementedBy": [{ "module": "gf:hazard_kit", "ref": "roller", "file": "src/levels/hazards.js" }],
+      "tests": [
+        "test/sim/game.test.mjs::Neo (no charges, no smash) dies on drum contact",
+        "test/levels/hazards.test.mjs::a happy hazard def validates"
+      ]
+    },
+    {
+      "id": "pallet-jack-contact", "action": "gm:action.offense.hazard_contact", "label": "Pallet jack contact", "status": "designed",
+      "notes": "Kind is in HAZARD_KINDS and the hazard schema; no behaviour in the sim."
+    },
+    {
+      "id": "toxin-spark-contact", "action": "gm:action.offense.hazard_contact", "label": "Toxin spark contact", "status": "designed",
+      "effects": [{ "type": "gm:effect.damage", "damageType": "gm:damage.toxic" }],
+      "notes": "Kind is catalogued only."
+    },
+    {
+      "id": "shuriken-contact", "action": "gm:action.offense.hazard_contact", "label": "Shuriken contact", "status": "designed",
+      "notes": "Kind is catalogued only."
+    },
+    {
+      "id": "powder-keg-contact", "action": "gm:action.offense.hazard_contact", "label": "Powder keg contact", "status": "designed",
+      "effects": [{ "type": "gm:effect.damage", "damageType": "gm:damage.fire" }],
+      "notes": "Kind is catalogued only."
+    }
+  ],
+  "rules": [
+    {
+      "id": "ladder-safe-zone", "text": "A player climbing a ladder cannot be killed by a drum.", "status": "tested",
+      "implementedBy": [{ "module": "gf:platformer_physics", "ref": "ladder", "file": "src/sim/game.js" }],
+      "tests": ["test/sim/game.test.mjs::climbing a ladder is a safe zone: a drum overlapping the player mid-climb never kills"]
+    },
+    {
+      "id": "one-hit-kill", "text": "A drum hit with no smash and no stun charge ends the run with outcome 'hazard'.", "status": "tested",
+      "implementedBy": [{ "module": "gf:hazard_kit", "ref": "registry", "file": "src/sim/game.js" }],
+      "tests": ["test/sim/game.test.mjs::Neo (no charges, no smash) dies on drum contact"]
+    },
+    {
+      "id": "stun-invulnerability", "text": "A consumed stun charge keeps the player safe and unable to move for 0.6 s.", "status": "tested",
+      "implementedBy": [{ "module": "gf:hazard_kit", "ref": "registry", "file": "src/sim/game.js" }],
+      "tests": ["test/sim/game.test.mjs::Kiko absorbs one hit with a stun charge instead of dying"]
+    },
+    {
+      "id": "time-limit", "text": "When the stage has timeLimitSec and the clock passes it, the run ends with outcome 'timeout'.", "status": "implemented",
+      "implementedBy": [{ "module": "gf:level3d", "ref": "triggers", "file": "src/sim/game.js" }],
+      "tests": []
+    }
+  ],
+  "objectives": [
+    {
+      "id": "reach-top", "kind": "gm:objective.reach", "label": "Reach the goal tier", "mode": "climb", "status": "tested",
+      "tests": ["test/system/botplay-contract.test.mjs", "test/system/unlock-system.test.mjs"],
+      "file": "data/stages/high-bay-bulk-aisle.json"
+    }
+  ]
+}

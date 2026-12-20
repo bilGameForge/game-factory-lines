@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLX line swimlanes</title>
+<style>
+  :root { --bg:#0f1115; --fg:#e8eaf0; --mut:#9aa3b2; --bd:#2a2f3a; --planned:#6b7280; --queued:#3b82f6; --blocked:#f59e0b; --running:#06b6d4; --succeeded:#22c55e; --cached:#84cc16; --skipped:#a78bfa; --failed:#ef4444; --cancelled:#9ca3af; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fff; --fg:#14171f; --mut:#566070; --bd:#cdd3dd; } }
+  body { margin:0; font:14px/1.4 system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  header, main { padding:12px 16px; max-width:1200px; margin:0 auto; }
+  h1 { font-size:18px; margin:0 0 8px; }
+  .lane { border:1px solid var(--bd); border-radius:6px; margin:10px 0; padding:8px 10px; }
+  .lane h2 { font-size:14px; margin:0 0 6px; display:flex; gap:8px; align-items:center; }
+  .bar { height:8px; background:var(--bd); border-radius:4px; overflow:hidden; margin:4px 0 8px; }
+  .bar > i { display:block; height:100%; background:var(--succeeded); }
+  ul.st { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--bd); border-left:6px solid var(--c, var(--planned)); border-radius:4px; padding:3px 8px; }
+  .chip small { color:var(--mut); }
+  .badge { font-size:12px; padding:1px 6px; border-radius:10px; border:1px solid var(--c, var(--bd)); }
+  .note, .anomaly { color:var(--mut); }
+  button, input[type=file] { font:inherit; color:inherit; }
+  :focus-visible { outline:2px solid var(--running); outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">FLX line swimlanes</h1>
+  <p class="note">Load a <code>flx.state</code> document (<code>flx project &lt;dir&gt; --out state.json</code>), or pass <code>?state=path.json</code>. Nothing leaves your browser.</p>
+  <label>flx.state file: <input id="file" type="file" accept="application/json,.json"></label>
+</header>
+<main id="main" aria-live="polite"></main>
+<script>
+const COLORS = { planned:'--planned', queued:'--queued', blocked:'--blocked', running:'--running', succeeded:'--succeeded', cached:'--cached', skipped:'--skipped', failed:'--failed', cancelled:'--cancelled' };
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === 'style' ? n.style.cssText = v : n.setAttribute(k, v);
+  for (const c of kids) n.append(c);
+  return n;
+};
+const color = (s) => `var(${COLORS[s] || '--planned'})`;
+function render(state) {
+  const main = document.getElementById('main');
+  main.replaceChildren();
+  if (!state || state.kind !== 'flx.state' || !Array.isArray(state.lines)) {
+    main.append(el('p', { role: 'alert' }, 'Not a flx.state document.'));
+    return;
+  }
+  document.getElementById('title').textContent = `${state.title || state.factory} - as of ${state.asOf || 'n/a'}`;
+  const byId = new Map(state.stations.map((s) => [s.id, s]));
+  for (const line of state.lines) {
+    const lane = el('section', { class: 'lane', 'aria-label': `Line ${line.label || line.id}: ${line.state}, ${line.pct}%` });
+    lane.append(el('h2', {}, `${line.label || line.id} `, el('span', { class: 'badge', style: `--c:${color(line.state)}` }, line.state), el('span', { class: 'note' }, `${line.pct ?? 0}%`)));
+    lane.append(el('div', { class: 'bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': line.pct ?? 0 }, el('i', { style: `width:${line.pct ?? 0}%` })));
+    const ul = el('ul', { class: 'st' });
+    for (const id of line.stations) {
+      const s = byId.get(id);
+      if (!s) continue;
+      ul.append(el('li', { class: 'chip', style: `--c:${color(s.state)}`, title: s.msg || '' }, `${s.label || s.id} `, el('small', {}, `${s.state}${s.pct != null ? ` ${s.pct}%` : ''}`)));
+    }
+    lane.append(ul);
+    main.append(lane);
+  }
+  if (state.cost) main.append(el('p', { class: 'note' }, `Cost: $${Number(state.cost.usd || 0).toFixed(2)}, events: ${state.eventCount}, writers: ${(state.writers || []).join(', ')}`));
+  if ((state.anomalies || []).length) main.append(el('p', { class: 'anomaly' }, `${state.anomalies.length} anomaly(ies): ${state.anomalies.slice(0, 3).map((a) => a.type || a.code).join(', ')}`));
+}
+document.getElementById('file').addEventListener('change', async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try { render(JSON.parse(await f.text())); } catch (err) { render(null); }
+});
+const q = new URLSearchParams(location.search).get('state');
+if (q && /^[\w./-]+\.json$/.test(q)) fetch(q).then((r) => r.json()).then(render).catch(() => render(null));
+</script>
+</body>
+</html>

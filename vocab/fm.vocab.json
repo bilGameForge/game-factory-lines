@@ -1,0 +1,197 @@
+{
+  "flx": 1,
+  "kind": "flx.vocab",
+  "id": "foreman",
+  "title": "foreman vocabulary",
+  "description": "Record types, personas and taxonomies for the game-factory foreman register.",
+  "version": "1.0.0",
+  "prefix": "fm",
+  "iri": "https://bsommers.github.io/game-factory-lines/vocab/fm#",
+  "extends": [
+    {
+      "prefix": "flx",
+      "range": "^1.0.0"
+    }
+  ],
+  "classes": [
+    {
+      "id": "Operation",
+      "label": "Operation",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A routine operation performed on the factory (run, deploy, rotation, cleanup)."
+    },
+    {
+      "id": "Pitfall",
+      "label": "Pitfall",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A recurring trap: what went wrong or nearly did, and how to recognise it."
+    },
+    {
+      "id": "Learning",
+      "label": "Learning",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A reusable insight distilled from operations or incidents."
+    },
+    {
+      "id": "Improvement",
+      "label": "Improvement",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A proposed or applied change to tooling, process or machinery."
+    },
+    {
+      "id": "Decision",
+      "label": "Decision",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A decision with context, options and consequences."
+    },
+    {
+      "id": "Incident",
+      "label": "Incident",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "An unplanned interruption or quality escape with impact."
+    },
+    {
+      "id": "Metric",
+      "label": "Metric",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A measurement sample or KPI snapshot (cost per asset, lead time, failure rate)."
+    },
+    {
+      "id": "Review",
+      "label": "Review",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Record"
+      ],
+      "description": "A periodic management or foreman review summarising records."
+    },
+    {
+      "id": "Machinery",
+      "label": "Machinery item",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Machine"
+      ],
+      "description": "A tool or repo in the machinery catalog."
+    }
+  ],
+  "properties": [],
+  "schemes": [
+    {
+      "id": "Persona",
+      "label": "Persona",
+      "concepts": [
+        {
+          "id": "persona.foreman",
+          "label": "Foreman"
+        },
+        {
+          "id": "persona.designer",
+          "label": "Designer"
+        },
+        {
+          "id": "persona.machinist",
+          "label": "Machinist"
+        },
+        {
+          "id": "persona.inspector",
+          "label": "Inspector"
+        },
+        {
+          "id": "persona.analyst",
+          "label": "Analyst"
+        },
+        {
+          "id": "persona.manager",
+          "label": "Manager"
+        }
+      ]
+    },
+    {
+      "id": "PitfallCategory",
+      "label": "Pitfall category",
+      "concepts": [
+        {
+          "id": "pitfall.cost",
+          "label": "Cost overrun"
+        },
+        {
+          "id": "pitfall.credentials",
+          "label": "Credentials and access"
+        },
+        {
+          "id": "pitfall.tooling",
+          "label": "Tooling and environment"
+        },
+        {
+          "id": "pitfall.quality",
+          "label": "Output quality"
+        },
+        {
+          "id": "pitfall.process",
+          "label": "Process"
+        },
+        {
+          "id": "pitfall.security",
+          "label": "Security"
+        },
+        {
+          "id": "pitfall.flaky",
+          "label": "Flaky or non-deterministic"
+        },
+        {
+          "id": "pitfall.performance",
+          "label": "Performance"
+        }
+      ]
+    },
+    {
+      "id": "ImprovementArea",
+      "label": "Improvement area",
+      "concepts": [
+        {
+          "id": "area.automation",
+          "label": "Automation"
+        },
+        {
+          "id": "area.docs",
+          "label": "Documentation"
+        },
+        {
+          "id": "area.tests",
+          "label": "Testing"
+        },
+        {
+          "id": "area.cost",
+          "label": "Cost control"
+        },
+        {
+          "id": "area.observability",
+          "label": "Observability"
+        }
+      ]
+    }
+  ],
+  "stateMappings": []
+}
