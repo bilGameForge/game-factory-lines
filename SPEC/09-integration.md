@@ -73,3 +73,16 @@ the `plane` mapping. Foreman improvements may create Plane items; the `plane:<id
 3. Wire writers: tracker dual-write, pipeline flags, wrappers.
 4. Add `.flx/game.json`; run `flx game coverage .flx/game.json`.
 5. `flx validate .` in CI; `flx project . --out state.json` for the visualizer.
+
+## Game Factory Console
+
+The project owns `design/project.json`. The factory ontology validates its entities. Use these mappings when joining design intent to FLX.
+
+| Project concept | FLX vocabulary |
+| --- | --- |
+| beat, nextBeat, features, locatedIn | gm:StoryBeat, gm:nextBeat, gm:featuresCharacter, gm:occursInLevel |
+| loop, usesAction | gm:GameplayLoop, gm:usesAction |
+| task and station binding | gf:DesignTask, gf:tracksStation |
+| target and its emulator profiles | gf:BuildTarget, gf:hasLaunchProfile, gf:LaunchProfile |
+
+These are vocabulary additions in gm and gf 1.1.0. They do not extend the wire schema. Continue to validate mechanics in `.flx/game.json`. Never infer implemented or tested abilities from design notes. Use the factory and station ids in `.flx/events/*.jsonl` to report observed work. A full state projection remains authoritative for history.

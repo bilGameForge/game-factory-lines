@@ -15,6 +15,7 @@ Case ids: `UT` unit, `IT` integration, `EX` example. Each id appears in a test t
 | UT-VAL-01..05 | validate | factory happy path; unknown fields and `x_`; unknown or undeclared prefix and term; dangling edge, duplicate id, self-loop, cycle; unknown line, reserved port |
 | UT-VAL-06 | validate | port refs and reference grammar |
 | UT-VAL-07..10 | validate | events: schema, unknown station, note with state; duplicates, id conflict, illegal transition, `--lenient`; clock regression as warning; records |
+| UT-CONSOLE-01 | validate | Console vocabulary relations resolve and design beats stay distinct from runtime entities |
 | UT-VAL-11 | validate | all eight bundled packs validate; cross-pack redefinition is rejected |
 | UT-VAL-12, 13 | validate | `validateDocument` dispatch, bad kind and version; state schema |
 | UT-GAME-01..06 | validate | `flx.game`: happy path; unknown gm concept, dangling ability and counter, self counter; illegal status; status invariants; orphan warning; telemetry events |

@@ -5,6 +5,9 @@ The FLX format version (`flx/1`) is separate from the package version.
 
 ## [Unreleased]
 
+### Added
+- gm and gf 1.1.0 describe story beats, gameplay loops, design tasks, build targets and emulator profiles.
+
 ### Docs
 
 - Full documentation suite: `docs/` (getting started, purpose, architecture, CLI reference, how-to, seven-chapter user

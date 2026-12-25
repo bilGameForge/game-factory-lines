@@ -174,3 +174,17 @@ test('UT-GAME-06 gameplay telemetry: gm:<event> validates against a game, unknow
   const bad = { ...ok, type: 'gm:teleported' };
   assert.ok(validateEvent(bad, { factory: f, game: game() }).some((i) => i.severity === 'error'));
 });
+
+test('UT-CONSOLE-01 design relationships resolve without changing gameplay coverage', () => {
+  const registry = bundledRegistry();
+  for (const prefix of ['gm','gf']) {
+    const pack = readJson('vocab/' + prefix + '.vocab.json');
+    assert.equal(pack.version, '1.1.0');
+    for (const key of prefix === 'gm' ? ['nextBeat','featuresCharacter','occursInLevel','usesAction'] : ['hasLaunchProfile','tracksStation']) {
+      const relation = pack.properties.find(p => p.id === key);
+      assert.ok(relation);
+      for (const id of [relation.domain, relation.range]) assert.ok(registry.terms.has(id), id);
+    }
+  }
+  assert.equal(registry.isA('gm:StoryBeat','gm:Entity'), false);
+});
