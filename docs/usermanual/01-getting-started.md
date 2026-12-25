@@ -6,7 +6,7 @@ FLX needs Node.js 20 or newer and nothing else.
 
 ```sh
 node --version          # v20 or higher
-git clone https://github.com/bsommers/game-factory-lines.git
+git clone https://github.com/bilGameForge/game-factory-lines.git
 cd game-factory-lines
 npm run verify          # hygiene check + 61 tests, must end with "fail 0"
 npm link                # optional: puts `flx` on your PATH

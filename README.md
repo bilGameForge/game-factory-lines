@@ -2,6 +2,8 @@
 
 # game-factory-lines
 
+> **Bootstrap first.** Before using Game Factory tools in any game, read the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook#readme) and its [agent instructions](https://github.com/bilGameForge/game-factory-handbook/blob/main/AGENTS.md). Use its catalog to select tools, then follow the local setup instructions.
+
 FLX (Factory Line eXchange, `flx/1`) is a small, JSON-native format for describing a game factory (lines, stations,
 machines), what happened on it (events), what was decided about it (records), what the game itself is made of
 (mechanics), and the state derived from all of that. This repo owns the format, a zero-dependency validator and
@@ -70,10 +72,10 @@ docs/       user and system documentation, diagrams, brand assets
 
 ## Family
 
-Part of the game-factory family: the [handbook](https://github.com/bsommers/game-factory-handbook) is the guided
-tour; siblings are [game-factory](https://github.com/bsommers/game-factory),
-[game-factory-foreman](https://github.com/bsommers/game-factory-foreman) and
-[game-factory-gateway](https://github.com/bsommers/game-factory-gateway).
+Part of the game-factory family: the [handbook](https://github.com/bilGameForge/game-factory-handbook) is the guided
+tour; siblings are [game-factory](https://github.com/bilGameForge/game-factory),
+[game-factory-foreman](https://github.com/bilGameForge/game-factory-foreman) and
+[game-factory-gateway](https://github.com/bilGameForge/game-factory-gateway).
 
 ## Status
 

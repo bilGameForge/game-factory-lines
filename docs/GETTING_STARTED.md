@@ -16,7 +16,7 @@ To regenerate diagrams or brand PNGs you also need `uv` plus a diagrams-as-code 
 ## Install
 
 ```sh
-git clone https://github.com/bsommers/game-factory-lines.git
+git clone https://github.com/bilGameForge/game-factory-lines.git
 cd game-factory-lines
 npm link            # optional: puts `flx` on your PATH
 ```
