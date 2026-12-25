@@ -2,6 +2,18 @@
 
 # game-factory-lines
 
+> **Bootstrap first.** Before using Game Factory tools in any game, read the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook#readme) and its [agent instructions](https://github.com/bilGameForge/game-factory-handbook/blob/main/AGENTS.md). Use its catalog to select tools, then follow the local setup instructions.
+
+<!-- game-skills:start -->
+## Game skills: everything stays coordinated
+
+This applies to people and AI agents alike. Skills for this game factory live in [game-skills](https://github.com/bilGameForge/game-skills). Planned skill: `track-factory-events`, built on FLX.
+
+When you change a command, flag, format, paid behaviour or workflow here, update the skills that describe it in [game-skills](https://github.com/bilGameForge/game-skills) and this repo's [handbook](https://github.com/bilGameForge/game-factory-handbook) page in the same working session. If you cannot, write "game-skills update needed" or "Handbook update needed" in your pull request or checkpoint.
+
+Check the [skill catalog](https://github.com/bilGameForge/game-skills/blob/HEAD/docs/CATALOG.md) before writing a new skill. New game skills go in game-skills, not here.
+<!-- game-skills:end -->
+
 FLX (Factory Line eXchange, `flx/1`) is a small, JSON-native format for describing a game factory (lines, stations,
 machines), what happened on it (events), what was decided about it (records), what the game itself is made of
 (mechanics), and the state derived from all of that. This repo owns the format, a zero-dependency validator and
@@ -13,16 +25,6 @@ projector, adapters for existing tools, the `flx` CLI and a static swimlane view
   game-pipeline (`gp`), audio-build (`ab`), ai-audio (`aa`), foreman (`fm`), gateway (`gw`) and game mechanics (`gm`).
 
 <p align="center"><a href="docs/diagrams/flow/05_projection_pipeline.png"><img src="docs/diagrams/flow/05_projection_pipeline.png" alt="Event to state projection pipeline" width="900"></a></p>
-
-<!-- game-skills:start -->
-## Game skills: everything stays coordinated
-
-This applies to people and AI agents alike. Skills for this game factory live in [game-skills](https://github.com/bsommers/game-skills). Planned skill: `track-factory-events`, built on FLX.
-
-When you change a command, flag, format, paid behaviour or workflow here, update the skills that describe it in [game-skills](https://github.com/bsommers/game-skills) and this repo's [handbook](https://github.com/bsommers/game-factory-handbook) page in the same working session. If you cannot, write "game-skills update needed" or "Handbook update needed" in your pull request or checkpoint.
-
-Check the [skill catalog](https://github.com/bsommers/game-skills/blob/HEAD/docs/CATALOG.md) before writing a new skill. New game skills go in game-skills, not here.
-<!-- game-skills:end -->
 
 ## Getting Started
 
@@ -80,10 +82,10 @@ docs/       user and system documentation, diagrams, brand assets
 
 ## Family
 
-Part of the game-factory family: the [handbook](https://github.com/bsommers/game-factory-handbook) is the guided
-tour; siblings are [game-factory](https://github.com/bsommers/game-factory),
-[game-factory-foreman](https://github.com/bsommers/game-factory-foreman) and
-[game-factory-gateway](https://github.com/bsommers/game-factory-gateway).
+Part of the game-factory family: the [handbook](https://github.com/bilGameForge/game-factory-handbook) is the guided
+tour; siblings are [game-factory](https://github.com/bilGameForge/game-factory),
+[game-factory-foreman](https://github.com/bilGameForge/game-factory-foreman) and
+[game-factory-gateway](https://github.com/bilGameForge/game-factory-gateway).
 
 ## Status
 
