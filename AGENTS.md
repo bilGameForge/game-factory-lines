@@ -49,3 +49,15 @@ Write scratch output outside the repository (for example under a temp directory 
 - Brand kit: `node tools/brand/gen.mjs` writes `docs/assets/` (logo, icon, social, `icons/`) and `assets/logo.*`
   (needs `inkscape` for PNG; `--no-png` skips).
 - `docs/CHECKPOINT.md` and `docs/HANDOFF.md` are session notes; keep them free of absolute home paths and hostnames.
+
+<!-- game-factory-handbook:start -->
+## Game toolchain
+
+From the parent of both checkouts, use the [handbook bootstrap](https://github.com/bsommers/game-factory-handbook/tree/HEAD/bootstrap) with Node 20+ to check this repository offline.
+
+`node game-factory-handbook/scripts/bootstrap.mjs status --repo game-factory-lines`
+
+Inside this checkout, follow these steps.
+
+Use `bin/flx --help` to explore FLX validation and projection. Run `npm run verify` before changing a vocabulary or adapter.
+<!-- game-factory-handbook:end -->

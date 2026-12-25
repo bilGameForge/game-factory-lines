@@ -82,3 +82,15 @@ P0 is complete (see [SPEC/11-roadmap.md](SPEC/11-roadmap.md)). `flx serve` and t
 ## License
 
 Apache-2.0. Copyright 2026 Bill Sommers.
+
+<!-- game-factory-handbook:start -->
+## Game toolchain
+
+From the parent of both checkouts, use the [handbook bootstrap](https://github.com/bsommers/game-factory-handbook/tree/HEAD/bootstrap) with Node 20+ to check this repository offline.
+
+`node game-factory-handbook/scripts/bootstrap.mjs status --repo game-factory-lines`
+
+Inside this checkout, follow these steps.
+
+Use `bin/flx --help` to explore FLX validation and projection. Run `npm run verify` before changing a vocabulary or adapter.
+<!-- game-factory-handbook:end -->
