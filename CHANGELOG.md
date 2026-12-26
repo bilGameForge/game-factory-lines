@@ -6,6 +6,7 @@ The FLX format version (`flx/1`) is separate from the package version.
 ## [Unreleased]
 
 ### Added
+- gf 1.3.0 recognizes `gf:settlements` for isometric-builder ability evidence.
 - gm 1.2.0 describes scenes, biomes, walkable surfaces, gaps, entrances and exits, backdrops and their layers,
   hazard types, danger pacing, set pieces and level checks.
 - gf 1.2.0 describes forges, forge drafts, human approval and generation origin (mapped to PROV-O).

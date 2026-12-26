@@ -179,7 +179,7 @@ test('UT-CONSOLE-01 design relationships resolve without changing gameplay cover
   const registry = bundledRegistry();
   for (const prefix of ['gm','gf']) {
     const pack = readJson('vocab/' + prefix + '.vocab.json');
-    assert.equal(pack.version, '1.2.0');
+    assert.equal(pack.version, prefix === 'gf' ? '1.3.0' : '1.2.0');
     for (const key of prefix === 'gm' ? ['nextBeat','featuresCharacter','occursInLevel','usesAction'] : ['hasLaunchProfile','tracksStation']) {
       const relation = pack.properties.find(p => p.id === key);
       assert.ok(relation);
@@ -205,4 +205,17 @@ test('UT-FORGE-01 forge terms resolve and a draft is an artifact', () => {
   assert.ok(registry.isA('gf:Forge', 'flx:Machine'));
   assert.ok(registry.isA('gf:ForgeDraft', 'flx:Artifact'));
   for (const id of ['gf:HumanApproval', 'gf:GenerationOrigin', 'gf:producedByForge', 'gf:originSeed']) assert.ok(registry.terms.has(id), id);
+});
+
+test('UT-SETTLEMENTS-01 settlement evidence uses a registered primitive', () => {
+  const g = game();
+  g.vocab.find(v => v.prefix === 'gf').version = '1.3.0';
+  g.entities[0].abilities = ['swim'];
+  g.abilities = [{
+    id: 'swim', action: 'gm:action.movement.swim', label: 'Swim', status: 'implemented',
+    implementedBy: [{ module: 'gf:settlements', ref: 'Swim' }],
+  }];
+  assert.deepEqual(validateGame(g).issues, []);
+  g.abilities[0].implementedBy[0].module = 'gf:missing_module';
+  assert.ok(errs(validateGame(g)).includes('UNKNOWN_TERM'));
 });

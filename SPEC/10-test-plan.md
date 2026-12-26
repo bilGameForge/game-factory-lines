@@ -15,6 +15,7 @@ Case ids: `UT` unit, `IT` integration, `EX` example. Each id appears in a test t
 | UT-VAL-01..05 | validate | factory happy path; unknown fields and `x_`; unknown or undeclared prefix and term; dangling edge, duplicate id, self-loop, cycle; unknown line, reserved port |
 | UT-VAL-06 | validate | port refs and reference grammar |
 | UT-VAL-07..10 | validate | events: schema, unknown station, note with state; duplicates, id conflict, illegal transition, `--lenient`; clock regression as warning; records |
+| UT-SETTLEMENTS-01 | validate | Settlement actions resolve to the shared module and unknown modules fail |
 | UT-CONSOLE-01 | validate | Console vocabulary relations resolve and design beats stay distinct from runtime entities |
 | UT-SCENE-01 | validate | Scene, backdrop, hazard type and danger phase terms resolve; gaps and exits are entities |
 | UT-FORGE-01 | validate | Forge terms resolve; a forge draft is an artifact |
