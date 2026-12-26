@@ -179,7 +179,7 @@ test('UT-CONSOLE-01 design relationships resolve without changing gameplay cover
   const registry = bundledRegistry();
   for (const prefix of ['gm','gf']) {
     const pack = readJson('vocab/' + prefix + '.vocab.json');
-    assert.equal(pack.version, '1.1.0');
+    assert.equal(pack.version, '1.2.0');
     for (const key of prefix === 'gm' ? ['nextBeat','featuresCharacter','occursInLevel','usesAction'] : ['hasLaunchProfile','tracksStation']) {
       const relation = pack.properties.find(p => p.id === key);
       assert.ok(relation);
@@ -187,4 +187,22 @@ test('UT-CONSOLE-01 design relationships resolve without changing gameplay cover
     }
   }
   assert.equal(registry.isA('gm:StoryBeat','gm:Entity'), false);
+});
+
+test('UT-SCENE-01 scene, backdrop, hazard and pacing terms resolve', () => {
+  const registry = bundledRegistry();
+  assert.deepEqual(registry.issues, []);
+  for (const id of ['gm:Gap', 'gm:UnstablePlatform', 'gm:Exit']) assert.ok(registry.roleOk(id, 'entity'), id);
+  assert.ok(registry.isA('gm:FairnessRule', 'gm:Rule'));
+  assert.ok(registry.isA('gm:hazard.fog', 'gm:hazard.visibility'));
+  assert.equal(registry.concepts('BackdropLayerType').length, 4);
+  assert.equal(registry.concepts('DangerPhase').length, 4);
+  for (const id of ['gm:hasBackdrop', 'gm:hasHazard', 'gm:hasLayer']) assert.ok(registry.terms.has(id), id);
+});
+
+test('UT-FORGE-01 forge terms resolve and a draft is an artifact', () => {
+  const registry = bundledRegistry();
+  assert.ok(registry.isA('gf:Forge', 'flx:Machine'));
+  assert.ok(registry.isA('gf:ForgeDraft', 'flx:Artifact'));
+  for (const id of ['gf:HumanApproval', 'gf:GenerationOrigin', 'gf:producedByForge', 'gf:originSeed']) assert.ok(registry.terms.has(id), id);
 });

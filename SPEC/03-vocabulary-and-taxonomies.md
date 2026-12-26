@@ -82,13 +82,13 @@ Every pack owns exactly one prefix and may add terms only under it. Packs may `e
 
 | Prefix | Pack | Owner repo | Content |
 |---|---|---|---|
-| `gf` | game-factory | game-factory | Classes Capability, Skill, Kit, SwarmAgent; StationType (agent_task, capability_call, skill_run); RiskClass (risk.read, write, exec, net); EventType capability.invoked; `PrimitiveModule` (combat3d, fighter2d, locomotion3d, ai3d, boss3d, limb3d, camera3d, level3d, dialog, mystery, hazard_kit, platformer_physics); state mappings for tracker, tracker.check, tracker.phase, plane |
+| `gf` | game-factory | game-factory | Classes Capability, Skill, Kit, SwarmAgent; StationType (agent_task, capability_call, skill_run); RiskClass (risk.read, write, exec, net); Forge, ForgeDraft, HumanApproval, GenerationOrigin; EventType capability.invoked; `PrimitiveModule` (combat3d, fighter2d, locomotion3d, ai3d, boss3d, limb3d, camera3d, level3d, dialog, mystery, hazard_kit, platformer_physics); state mappings for tracker, tracker.check, tracker.phase, plane |
 | `gp` | game-pipeline | game-pipeline | Stage, Provider; StationType per node type (image_to_3d, mask_to_spline, mesh_enhance, procedural_env, procedural_scatter, procedural_water, video, audio_bank, tts_speech, npc_definitions, exec); Mode; state mappings for plan status and events |
 | `ab` | audio-build | audio-build-subsys | Asset, Provider; AssetKind (song, music, stinger, sfx, ambience, speech); StationType build_asset; mappings for plan, report and exit codes |
 | `aa` | ai-audio | ai-audio-pipeline | Track; the nine dispatcher commands as StationType; TrackKind; exit 0 to succeeded, else failed |
 | `fm` | foreman | game-factory-foreman | Record classes (Operation, Pitfall, Learning, Improvement, Decision, Incident, Metric, Review, Machinery); Persona, PitfallCategory, ImprovementArea |
 | `gw` | gateway | game-factory-gateway | Service, Route, Policy, Job, Approval; EventType (job.dispatched, job.completed, policy.denied, budget.exceeded, approval.requested, approval.granted); mappings for gateway exit codes and job states |
-| `gm` | game mechanics | this repo | Game, Mode, Level, Entity ... Ability, Action, Effect, Resource, Rule, Objective; schemes ActionType, EffectType, DamageType, ResourceType, GameplayEventType, MechanicStatus, Genre, ObjectiveKind (see 07) |
+| `gm` | game mechanics | this repo | Game, Mode, Level, Entity ... Ability, Action, Effect, Resource, Rule, Objective; schemes ActionType, EffectType, DamageType, ResourceType, BackdropLayerType, HazardType, DangerPhase, GameplayEventType, MechanicStatus, Genre, ObjectiveKind (see 07) |
 
 State mappings are data in the packs, not code: `stateMappings: [{system, native, canonical}]`. `registry.stateFor(
 system, native)` returns the canonical state; adapters that read native tool output look it up. Mapping tables are in

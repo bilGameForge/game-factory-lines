@@ -16,6 +16,8 @@ Case ids: `UT` unit, `IT` integration, `EX` example. Each id appears in a test t
 | UT-VAL-06 | validate | port refs and reference grammar |
 | UT-VAL-07..10 | validate | events: schema, unknown station, note with state; duplicates, id conflict, illegal transition, `--lenient`; clock regression as warning; records |
 | UT-CONSOLE-01 | validate | Console vocabulary relations resolve and design beats stay distinct from runtime entities |
+| UT-SCENE-01 | validate | Scene, backdrop, hazard type and danger phase terms resolve; gaps and exits are entities |
+| UT-FORGE-01 | validate | Forge terms resolve; a forge draft is an artifact |
 | UT-VAL-11 | validate | all eight bundled packs validate; cross-pack redefinition is rejected |
 | UT-VAL-12, 13 | validate | `validateDocument` dispatch, bad kind and version; state schema |
 | UT-GAME-01..06 | validate | `flx.game`: happy path; unknown gm concept, dangling ability and counter, self counter; illegal status; status invariants; orphan warning; telemetry events |

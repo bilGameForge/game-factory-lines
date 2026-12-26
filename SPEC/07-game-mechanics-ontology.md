@@ -27,6 +27,18 @@ tested. The goal is that "which attacks have no defense, and which abilities hav
 | `Outcome` | `bfo:BFO_0000003` (occurrent) | A result of play |
 | `GameplayEvent` | process | A telemetry-level occurrence |
 
+| `Scene`, `Biome`, `Backdrop`, `BackdropLayer`, `LightingVariant`, `SetPiece` | `bfo:BFO_0000031` | A playable stretch of a level, its setting and scenery, and authored sequences |
+| `WalkableSurface`, `Entrance`, `Exit` | `gm:Prop` | Ground to move on, ways in and out |
+| `Gap` | `gm:Hazard` | A drop to cross |
+| `UnstablePlatform` | `gm:WalkableSurface`, `gm:Hazard` | Falls after bearing weight |
+| `PlayabilityCheck` | process | A check that a scene or level can be completed |
+| `FairnessRule` | `gm:Rule` | A rule for treating the player fairly |
+| `BotPlayer` | `flx:Machine` | An automated player used for checks |
+
+Level structure properties: `hasScene`, `inBiome`, `hasBackdrop`, `hasLayer`, `layerType`, `hasLightingVariant`,
+`hasHazard`, `hazardType`, `hasDangerPhase`, `checksScene`. These are vocabulary only: `flx.game` has no scene fields
+yet.
+
 Properties: `hasAbility` (Entity to Ability), `realizesAction` (Ability to Action), `hasEffect` (Ability to Effect),
 `counteredBy` (Ability to Ability), `consumes` (Ability to Resource), `holdsResource` (Entity to Resource), `pursues`
 (Mode to Objective), `implementedBy` (Ability to `flx:Machine`, in practice a primitive).
@@ -41,6 +53,9 @@ Properties: `hasAbility` (Entity to Ability), `realizesAction` (Ability to Actio
 | `ResourceType` | no | health, poise, stamina, energy, ammo, inventory_slot, currency, score, combo, alert_level, time, meter, charges |
 | `GameplayEventType` | no | hit, blocked, parried, whiffed, ko, death, respawn, detected, alerted, lost_track, pickup, crafted, delivered, objective_completed, mission_won, mission_failed, unlock_applied, fell, stunned, hazard_smashed, jumped, climbed, dodged |
 | `MechanicStatus` | yes | idea, designed, implemented, tested, tuned, cut |
+| `BackdropLayerType` | no | layer.sky, far, middle, front |
+| `HazardType` | no | hazard.slowing_terrain, visibility (fog, darkness), force, drop, crumbling, hostile_creature, contact, projectile |
+| `DangerPhase` | no | pacing.quiet, warning, threat, rest |
 | `Genre` | no | platformer, arcade_climber, stealth, action_adventure, fighter, beat_em_up, boss_rush, puzzle, investigation, rpg, shooter, racing, sim |
 | `ObjectiveKind` | no | gather, deliver, reach, survive, defeat, extract, solve |
 
