@@ -135,6 +135,7 @@ FLX events map 1:1 to CloudEvents 1.0 structured JSON so they can ride existing 
 | edge `flx:dataflow` | `prov:used` on the consumer activity |
 | record `supersedes` | `prov:wasRevisionOf` |
 | record `causedBy` | `prov:wasInfluencedBy` |
+| `gf:GenerationOrigin` | `prov:Generation`; author `prov:wasAttributedTo`, prompt `prov:used` |
 
 Neither mapping is a storage format; they are views. See ADR-002.
 
