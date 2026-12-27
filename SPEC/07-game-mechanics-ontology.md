@@ -137,6 +137,11 @@ the game actually uses. Primitives are the modules specified in game-factory's `
 `hazard-kit` and `platformer-physics` specs. A ref `gf:combat3d#block` is read as module `combat3d`, feature `block`
 (a field or section of the module's schema).
 
+Games using the optional isometric-builder template can declare `gf:settlements` on their own abilities.
+Its `Walk` and `Swim` choices charge land and water movement. The `take` and `eat` transitions
+collect and spend food. Reference only the rules used by the game. A separate free-roaming controller
+needs its own evidence, even when both modes share a map.
+
 | gm concept | Primitive refs | Field or behaviour in the primitive |
 |---|---|---|
 | `action.movement.walk` | `gf:locomotion3d#walk`, `gf:fighter2d#walk` | `ground.walkSpeed` |

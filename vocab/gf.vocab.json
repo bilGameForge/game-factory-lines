@@ -4,7 +4,7 @@
   "id": "game-factory",
   "title": "game-factory vocabulary",
   "description": "Terms for the game-factory repo: capability registry, swarm tracker, skills, kits, risk classes, forges and their drafts, approvals and generation origin, and the .tracker / Plane state mappings.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "prefix": "gf",
   "iri": "https://bsommers.github.io/game-factory-lines/vocab/gf#",
   "extends": [
@@ -317,6 +317,11 @@
           "id": "hazard_kit",
           "label": "hazard_kit",
           "definition": "2D hazard entities: patroller, roller, stationary, cycler, spawner, boss taunter. Spec: spec/hazard-kit.md."
+        },
+        {
+          "id": "settlements",
+          "label": "Isometric settlement rules",
+          "definition": "Tile movement, swimming, food, construction and shelter actions in game-factory templates/genres/isometric-builder/src/settlements.js."
         },
         {
           "id": "platformer_physics",

@@ -6,6 +6,7 @@ The FLX format version (`flx/1`) is separate from the package version.
 ## [Unreleased]
 
 ### Added
+- gf 1.3.0 recognizes `gf:settlements` for isometric-builder ability evidence.
 - mf 1.0.0, a pack for factories that make recorded music: album designs, takes, masters, listening reports and the
   stations of an album forge. `examples/album-forge` is the first example factory that makes no game.
 - gm 1.2.0 describes scenes, biomes, walkable surfaces, gaps, entrances and exits, backdrops and their layers,
