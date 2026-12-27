@@ -1,0 +1,45 @@
+{
+  "flx": 1,
+  "kind": "flx.factory",
+  "id": "album-forge",
+  "title": "Album forge",
+  "description": "A forge that turns one album design into a finished album. Worked example of an FLX factory that makes no game. The persona in each station's params names who answers for it.",
+  "vocab": [{"prefix": "flx", "version": "1.0.0"}, {"prefix": "mf", "version": "1.0.0"}],
+  "lines": [
+    {"id": "composition", "label": "Composition", "type": "mf:line.composition"},
+    {"id": "recording", "label": "Recording", "type": "mf:line.recording"},
+    {"id": "artwork", "label": "Artwork", "type": "mf:line.artwork"},
+    {"id": "listening", "label": "Listening", "type": "mf:line.listening"},
+    {"id": "release", "label": "Package and release", "type": "flx:line.build-release"}
+  ],
+  "stations": [
+    {"id": "design", "line": "composition", "type": "mf:write_design", "label": "Write the album design", "params": {"persona": "producer"}, "ports": {"out": [{"id": "design", "type": "mf:artifact.album_design"}]}},
+    {"id": "design_check", "line": "composition", "type": "mf:validate_design", "label": "Check the design", "description": "Free and offline, so it runs before anything paid.", "machine": {"service": "forge", "capability": "validate"}, "params": {"persona": "session-manager"}, "ports": {"in": [{"id": "design", "type": "mf:artifact.album_design"}]}},
+    {"id": "takes", "line": "recording", "type": "mf:generate_take", "label": "Generate the takes", "description": "Paid. Runs under a spending cap and skips takes that already exist.", "machine": {"service": "forge", "capability": "music"}, "params": {"persona": "session-manager"}, "ports": {"in": [{"id": "design", "type": "mf:artifact.album_design"}], "out": [{"id": "takes", "type": "mf:artifact.take"}]}},
+    {"id": "masters", "line": "recording", "type": "mf:master_track", "label": "Join and master", "machine": {"service": "forge", "capability": "master"}, "params": {"persona": "mastering-engineer"}, "ports": {"in": [{"id": "takes", "type": "mf:artifact.take"}], "out": [{"id": "masters", "type": "mf:artifact.master"}]}},
+    {"id": "covers", "line": "artwork", "type": "mf:generate_artwork", "label": "Generate the covers", "description": "Paid.", "machine": {"service": "forge", "capability": "art"}, "params": {"persona": "art-maker"}, "ports": {"in": [{"id": "design", "type": "mf:artifact.album_design"}], "out": [{"id": "covers", "type": "mf:artifact.cover"}]}},
+    {"id": "blind_listen", "line": "listening", "type": "mf:listen_blind", "label": "Listen blind", "description": "The listener is not told what was asked for. Its report is evidence for the owner and never a verdict.", "machine": {"service": "forge", "capability": "listen"}, "params": {"persona": "blind-listener"}, "ports": {"in": [{"id": "masters", "type": "mf:artifact.master"}], "out": [{"id": "report", "type": "mf:artifact.listening_report"}]}},
+    {"id": "owner_listen", "line": "listening", "type": "mf:listen_owner", "label": "The owner listens and looks", "params": {"persona": "label-owner"}, "ports": {"in": [{"id": "masters", "type": "mf:artifact.master"}, {"id": "covers", "type": "mf:artifact.cover"}, {"id": "report", "type": "mf:artifact.listening_report"}]}},
+    {"id": "package", "line": "release", "type": "mf:package_album", "label": "Package the album", "machine": {"service": "forge", "capability": "package"}, "params": {"persona": "session-manager"}, "ports": {"in": [{"id": "masters", "type": "mf:artifact.master"}, {"id": "covers", "type": "mf:artifact.cover"}], "out": [{"id": "album", "type": "mf:artifact.album_package"}]}},
+    {"id": "publish", "line": "release", "type": "mf:release_album", "label": "Release the album", "machine": {"service": "forge", "capability": "release"}, "params": {"persona": "session-manager"}, "ports": {"in": [{"id": "album", "type": "mf:artifact.album_package"}]}}
+  ],
+  "edges": [
+    {"id": "e_design_check", "from": "design.design", "to": "design_check.design", "type": "flx:dataflow"},
+    {"id": "e_check_takes", "from": "design_check.done", "to": "takes.start", "type": "flx:dependsOn"},
+    {"id": "e_check_covers", "from": "design_check.done", "to": "covers.start", "type": "flx:dependsOn"},
+    {"id": "e_design_takes", "from": "design.design", "to": "takes.design", "type": "flx:dataflow"},
+    {"id": "e_design_covers", "from": "design.design", "to": "covers.design", "type": "flx:dataflow"},
+    {"id": "e_takes_masters", "from": "takes.takes", "to": "masters.takes", "type": "flx:dataflow"},
+    {"id": "e_masters_blind", "from": "masters.masters", "to": "blind_listen.masters", "type": "flx:dataflow"},
+    {"id": "e_masters_owner", "from": "masters.masters", "to": "owner_listen.masters", "type": "flx:dataflow"},
+    {"id": "e_covers_owner", "from": "covers.covers", "to": "owner_listen.covers", "type": "flx:dataflow"},
+    {"id": "e_report_owner", "from": "blind_listen.report", "to": "owner_listen.report", "type": "flx:dataflow"},
+    {"id": "e_masters_package", "from": "masters.masters", "to": "package.masters", "type": "flx:dataflow"},
+    {"id": "e_covers_package", "from": "covers.covers", "to": "package.covers", "type": "flx:dataflow"},
+    {"id": "e_package_publish", "from": "package.album", "to": "publish.album", "type": "flx:dataflow"},
+    {"id": "e_owner_publish", "from": "owner_listen.done", "to": "publish.start", "type": "flx:dependsOn"}
+  ],
+  "artifacts": [
+    {"id": "album_source", "type": "mf:artifact.album_design", "path": "albums/example/album.yaml", "producedBy": "design.design"}
+  ]
+}

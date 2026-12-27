@@ -99,3 +99,18 @@ for (const [name, base] of [['shinobi-rx', '../Shinobi-Rx'], ['pallet-runner', '
     assert.deepEqual(missing, []);
   });
 }
+
+test('EX-MUSIC-01 the album forge is a valid factory, and nothing is released before the owner has listened', () => {
+  const factory = readJson('examples/album-forge/.flx/factory.json');
+  assert.deepEqual(validateFactory(factory).issues, []);
+  const gate = factory.stations.find((s) => s.type === 'mf:listen_owner');
+  const publish = factory.stations.filter((s) => s.type === 'mf:release_album');
+  assert.ok(publish.length > 0);
+  for (const p of publish) {
+    assert.ok(factory.edges.some((e) => e.type === 'flx:dependsOn' && e.from === `${gate.id}.done` && e.to === `${p.id}.start`));
+  }
+  assert.equal(gate.machine, undefined); // a person, so no machine is bound
+  const by = Object.fromEntries(factory.stations.map((s) => [s.id, s.params?.persona]));
+  assert.ok(Object.values(by).every(Boolean));
+  assert.notEqual(by.blind_listen, by.takes); // the listener did not make what it hears
+});
