@@ -6,6 +6,8 @@ The FLX format version (`flx/1`) is separate from the package version.
 ## [Unreleased]
 
 ### Added
+- mf 1.0.0, a pack for factories that make recorded music: album designs, takes, masters, listening reports and the
+  stations of an album forge. `examples/album-forge` is the first example factory that makes no game.
 - gm 1.2.0 describes scenes, biomes, walkable surfaces, gaps, entrances and exits, backdrops and their layers,
   hazard types, danger pacing, set pieces and level checks.
 - gf 1.2.0 describes forges, forge drafts, human approval and generation origin (mapped to PROV-O).

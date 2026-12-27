@@ -93,7 +93,7 @@ test('UT-VAL-10 record: supersedes needs a ULID id and a known status', () => {
 });
 
 test('UT-VAL-11 vocab: bundled packs validate; redefinition across packs is rejected', () => {
-  for (const f of ['flx', 'gf', 'gp', 'ab', 'aa', 'fm', 'gw', 'gm']) {
+  for (const f of ['flx', 'gf', 'gp', 'ab', 'aa', 'fm', 'gw', 'gm', 'mf']) {
     const r = validateVocabPack(readJson(`vocab/${f}.vocab.json`));
     assert.deepEqual(errs(r), [], `${f}: ${JSON.stringify(r.issues.slice(0, 3))}`);
   }
@@ -205,4 +205,14 @@ test('UT-FORGE-01 forge terms resolve and a draft is an artifact', () => {
   assert.ok(registry.isA('gf:Forge', 'flx:Machine'));
   assert.ok(registry.isA('gf:ForgeDraft', 'flx:Artifact'));
   for (const id of ['gf:HumanApproval', 'gf:GenerationOrigin', 'gf:producedByForge', 'gf:originSeed']) assert.ok(registry.terms.has(id), id);
+});
+
+test('UT-MUSIC-01 the music pack extends only the core, and its terms can be used as lines, stations and artifacts', () => {
+  const registry = bundledRegistry();
+  assert.deepEqual(registry.issues, []);
+  const pack = readJson('vocab/mf.vocab.json');
+  assert.deepEqual(pack.extends.map((e) => e.prefix), ['flx']); // music production must not depend on game terms
+  const role = { LineType: 'line', StationType: 'station', ArtifactType: 'artifact' };
+  for (const s of pack.schemes) for (const c of s.concepts) assert.ok(registry.roleOk(`mf:${c.id}`, role[s.id]), c.id);
+  assert.ok(registry.isA('mf:listen_owner', 'flx:station.gate'));
 });
