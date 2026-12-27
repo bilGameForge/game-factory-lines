@@ -93,7 +93,7 @@ test('UT-VAL-10 record: supersedes needs a ULID id and a known status', () => {
 });
 
 test('UT-VAL-11 vocab: bundled packs validate; redefinition across packs is rejected', () => {
-  for (const f of ['flx', 'gf', 'gp', 'ab', 'aa', 'fm', 'gw', 'gm']) {
+  for (const f of ['flx', 'gf', 'gp', 'ab', 'aa', 'fm', 'gw', 'gm', 'mf']) {
     const r = validateVocabPack(readJson(`vocab/${f}.vocab.json`));
     assert.deepEqual(errs(r), [], `${f}: ${JSON.stringify(r.issues.slice(0, 3))}`);
   }
@@ -218,4 +218,14 @@ test('UT-SETTLEMENTS-01 settlement evidence uses a registered primitive', () => 
   assert.deepEqual(validateGame(g).issues, []);
   g.abilities[0].implementedBy[0].module = 'gf:missing_module';
   assert.ok(errs(validateGame(g)).includes('UNKNOWN_TERM'));
+});
+
+test('UT-MUSIC-01 the music pack extends only the core, and its terms can be used as lines, stations and artifacts', () => {
+  const registry = bundledRegistry();
+  assert.deepEqual(registry.issues, []);
+  const pack = readJson('vocab/mf.vocab.json');
+  assert.deepEqual(pack.extends.map((e) => e.prefix), ['flx']); // music production must not depend on game terms
+  const role = { LineType: 'line', StationType: 'station', ArtifactType: 'artifact' };
+  for (const s of pack.schemes) for (const c of s.concepts) assert.ok(registry.roleOk(`mf:${c.id}`, role[s.id]), c.id);
+  assert.ok(registry.isA('mf:listen_owner', 'flx:station.gate'));
 });

@@ -1,0 +1,266 @@
+{
+  "flx": 1,
+  "kind": "flx.vocab",
+  "id": "music-factory",
+  "title": "music factory vocabulary",
+  "description": "Terms for factories that make recorded music rather than game audio: album designs, takes, masters and reports of listening, the stations of an album forge, and its artifact kinds.",
+  "version": "1.0.0",
+  "prefix": "mf",
+  "iri": "https://bsommers.github.io/game-factory-lines/vocab/mf#",
+  "extends": [
+    {
+      "prefix": "flx",
+      "range": "^1.0.0"
+    }
+  ],
+  "classes": [
+    {
+      "id": "AlbumDesign",
+      "label": "Album design",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Artifact"
+      ],
+      "description": "Everything decided about one album: title, idea, tracks, artwork directions, notes and credits. Every other file of the album is generated from it."
+    },
+    {
+      "id": "GenreProfile",
+      "label": "Genre profile",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Artifact"
+      ],
+      "description": "The sound, forms, tempo ranges and instruments of one genre, and the habits to avoid. A new genre is a new profile and no code."
+    },
+    {
+      "id": "Take",
+      "label": "Take",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Artifact"
+      ],
+      "description": "One kept output of a generator for one part of an album. It is not generated again unless what was asked for changes."
+    },
+    {
+      "id": "TrackMaster",
+      "label": "Track master",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Artifact"
+      ],
+      "description": "The finished sound of one track, joined from its takes and brought to the loudness of the album."
+    },
+    {
+      "id": "ListeningReport",
+      "label": "Listening report",
+      "tier": "domain",
+      "subClassOf": [
+        "flx:Artifact"
+      ],
+      "description": "What one listener, a person or a model, says it heard. It is evidence of what was heard and not of what is there."
+    }
+  ],
+  "properties": [
+    {
+      "id": "takeOf",
+      "label": "take of",
+      "domain": "mf:Take",
+      "range": "mf:AlbumDesign",
+      "description": "The design whose part the take was generated for."
+    },
+    {
+      "id": "masteredFrom",
+      "label": "mastered from",
+      "domain": "mf:TrackMaster",
+      "range": "mf:Take",
+      "description": "A take that was joined into the master."
+    },
+    {
+      "id": "hears",
+      "label": "hears",
+      "domain": "mf:ListeningReport",
+      "range": "mf:TrackMaster",
+      "description": "The sound that the listening was of."
+    }
+  ],
+  "schemes": [
+    {
+      "id": "LineType",
+      "label": "Music factory lines",
+      "concepts": [
+        {
+          "id": "line.composition",
+          "label": "Composition",
+          "broader": [
+            "flx:line.narrative"
+          ],
+          "definition": "Tune designs and words, before any sound is generated."
+        },
+        {
+          "id": "line.recording",
+          "label": "Recording",
+          "broader": [
+            "flx:line.audio"
+          ],
+          "definition": "Generated takes, joined and mastered."
+        },
+        {
+          "id": "line.artwork",
+          "label": "Album artwork",
+          "broader": [
+            "flx:line.art"
+          ],
+          "definition": "Covers, booklet and other pictures."
+        },
+        {
+          "id": "line.listening",
+          "label": "Listening",
+          "broader": [
+            "flx:line.qa"
+          ],
+          "definition": "Checks made by ear, by a model or a person."
+        }
+      ]
+    },
+    {
+      "id": "StationType",
+      "label": "Album forge stations",
+      "concepts": [
+        {
+          "id": "write_design",
+          "label": "Write the design",
+          "broader": [
+            "flx:station.task"
+          ],
+          "definition": "Write or revise the album design."
+        },
+        {
+          "id": "validate_design",
+          "label": "Validate the design",
+          "broader": [
+            "flx:station.validate"
+          ],
+          "definition": "Check the design against its schema and genre profile. Free."
+        },
+        {
+          "id": "generate_take",
+          "label": "Generate a take",
+          "broader": [
+            "flx:station.generate"
+          ],
+          "definition": "Generate music for one tune. Paid."
+        },
+        {
+          "id": "generate_artwork",
+          "label": "Generate artwork",
+          "broader": [
+            "flx:station.generate"
+          ],
+          "definition": "Generate one picture. Paid."
+        },
+        {
+          "id": "master_track",
+          "label": "Master a track",
+          "broader": [
+            "flx:station.transform"
+          ],
+          "definition": "Join takes, set loudness and encode."
+        },
+        {
+          "id": "listen_blind",
+          "label": "Listen blind",
+          "broader": [
+            "flx:station.review"
+          ],
+          "definition": "Ask a listener what it hears without saying what was asked for."
+        },
+        {
+          "id": "listen_owner",
+          "label": "Owner listens",
+          "broader": [
+            "flx:station.gate"
+          ],
+          "definition": "A person listens and decides what is made again. No model stands in for it."
+        },
+        {
+          "id": "package_album",
+          "label": "Package the album",
+          "broader": [
+            "flx:station.build"
+          ],
+          "definition": "Write notes, credits, lyrics and the player."
+        },
+        {
+          "id": "release_album",
+          "label": "Release the album",
+          "broader": [
+            "flx:station.publish"
+          ],
+          "definition": "Publish the finished files at the visibility the owner chose."
+        }
+      ]
+    },
+    {
+      "id": "ArtifactType",
+      "label": "Music factory artifacts",
+      "concepts": [
+        {
+          "id": "artifact.album_design",
+          "label": "album design",
+          "broader": [
+            "flx:artifact.data"
+          ],
+          "definition": "The one source of an album."
+        },
+        {
+          "id": "artifact.genre_profile",
+          "label": "genre profile",
+          "broader": [
+            "flx:artifact.data"
+          ],
+          "definition": "The data that describes one genre."
+        },
+        {
+          "id": "artifact.take",
+          "label": "take",
+          "broader": [
+            "flx:artifact.audio.music"
+          ],
+          "definition": "Generated music, kept as it came."
+        },
+        {
+          "id": "artifact.master",
+          "label": "track master",
+          "broader": [
+            "flx:artifact.audio.music"
+          ],
+          "definition": "The finished sound of a track."
+        },
+        {
+          "id": "artifact.cover",
+          "label": "album artwork",
+          "broader": [
+            "flx:artifact.image"
+          ],
+          "definition": "A cover or other picture."
+        },
+        {
+          "id": "artifact.listening_report",
+          "label": "listening report",
+          "broader": [
+            "flx:artifact.report"
+          ],
+          "definition": "What a listener says it heard."
+        },
+        {
+          "id": "artifact.album_package",
+          "label": "album package",
+          "broader": [
+            "flx:artifact.package"
+          ],
+          "definition": "The finished album with its notes and player."
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ The tiers match the ontology-graph-visualizer.
 |---|---|---|---|
 | BFO | 1 | Upper-level categories: `bfo:BFO_0000004` independent continuant, `BFO_0000015` process, `BFO_0000019` quality, `BFO_0000023` role, `BFO_0000027` object aggregate, `BFO_0000031` generically dependent continuant, `BFO_0000034` function, `BFO_0000040` material entity | external anchors, referenced by `subClassOf` |
 | Middle | 2 | Domain-neutral production concepts: Factory, Line, Station, Machine, Port, Artifact, Run, Actor, Event, Record, ExecutionState (plus CCO anchors) | `flx` pack |
-| Domain | 3 | Game production and tool concepts: gf Capability and Skill, gp Stage, ab Asset, gm Ability and Effect; also all taxonomy concepts | `gf gp ab aa fm gw gm` packs, schemes |
+| Domain | 3 | Game production and tool concepts: gf Capability and Skill, gp Stage, ab Asset, gm Ability and Effect; also all taxonomy concepts | `gf gp ab aa fm gw gm mf` packs, schemes |
 | Instance | 4 | One factory: its lines, stations, machines, artifacts; one game's abilities | `flx.factory`, `flx.game` documents |
 
 ### 2.1 Core class mapping
@@ -89,6 +89,11 @@ Every pack owns exactly one prefix and may add terms only under it. Packs may `e
 | `fm` | foreman | game-factory-foreman | Record classes (Operation, Pitfall, Learning, Improvement, Decision, Incident, Metric, Review, Machinery); Persona, PitfallCategory, ImprovementArea |
 | `gw` | gateway | game-factory-gateway | Service, Route, Policy, Job, Approval; EventType (job.dispatched, job.completed, policy.denied, budget.exceeded, approval.requested, approval.granted); mappings for gateway exit codes and job states |
 | `gm` | game mechanics | this repo | Game, Mode, Level, Entity ... Ability, Action, Effect, Resource, Rule, Objective; schemes ActionType, EffectType, DamageType, ResourceType, BackdropLayerType, HazardType, DangerPhase, GameplayEventType, MechanicStatus, Genre, ObjectiveKind (see 07) |
+| `mf` | music factory | this repo | Classes AlbumDesign, GenreProfile, Take, TrackMaster, ListeningReport; LineType (composition, recording, artwork, listening); StationType for an album forge (write_design, generate_take, listen_blind, listen_owner and others); ArtifactType. Extends `flx` only |
+
+The core pack says nothing about games, so a factory for another product adds its own pack beside `flx` and does not
+extend `gm` or `gf`. `mf` is the first. Note that `gf:Forge` is a component inside a factory that turns a spec into a
+part. An album forge is a whole factory, so it is a `flx.factory` document and not a `gf:Forge`.
 
 State mappings are data in the packs, not code: `stateMappings: [{system, native, canonical}]`. `registry.stateFor(
 system, native)` returns the canonical state; adapters that read native tool output look it up. Mapping tables are in
